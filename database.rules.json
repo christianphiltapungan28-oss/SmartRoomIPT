@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "classrooms": {
+      ".read": "auth != null",
+      ".indexOn": ["number"],
+      "$roomId": {
+        ".write": "auth != null && auth.token.approved === true && (auth.token.role === 'professor' || auth.token.role === 'staff')",
+        ".validate": "newData.hasChildren(['number'])",
+        "number": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64"
+        },
+        "building": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        }
+      }
+    }
+  }
+}

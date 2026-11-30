@@ -28,6 +28,8 @@
         <activity
             android:name=".RoomDetailsActivity"
             android:exported="false" />
+        <activity android:name=".AccountActivity" android:exported="false" />
+        <activity android:name=".ClassroomsActivity" android:exported="false" />
 
         <activity
             android:name=".RegisterActivity"

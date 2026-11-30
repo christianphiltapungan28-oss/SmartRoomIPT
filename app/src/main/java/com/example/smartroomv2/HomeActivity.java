@@ -5,7 +5,6 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -64,11 +63,17 @@ public class HomeActivity extends AppCompatActivity {
         String accountName = name.isEmpty() && email != null ? email : name;
         profile.setText(accountName.isEmpty() ? "?" :
                 new String(Character.toChars(Character.toUpperCase(accountName.codePointAt(0)))));
-        profile.setOnClickListener(view -> showTab(3, true));
+        profile.setOnClickListener(view -> startActivity(new Intent(this, AccountActivity.class)));
 
         for (int index = 0; index < tabs.length; index++) {
             int tab = index;
-            tabs[index].setOnClickListener(view -> showTab(tab, true));
+            tabs[index].setOnClickListener(view -> {
+                if (tab == 3) {
+                    startActivity(new Intent(this, AccountActivity.class));
+                } else {
+                    showTab(tab, true);
+                }
+            });
         }
         View navContainer = (View) indicator.getParent();
         navContainer.addOnLayoutChangeListener((view, left, top, right, bottom,
@@ -76,7 +81,8 @@ public class HomeActivity extends AppCompatActivity {
                 positionIndicator(false));
 
         findViewById(R.id.viewAllButton).setOnClickListener(view -> showTab(2, true));
-        findViewById(R.id.classroomsButton).setOnClickListener(view -> showTab(3, true));
+        findViewById(R.id.classroomsButton).setOnClickListener(view ->
+                startActivity(new Intent(this, ClassroomsActivity.class)));
         findViewById(R.id.findRoomButton).setOnClickListener(view -> {
             TextView room = findViewById(R.id.roomNumberText);
             TextView status = findViewById(R.id.roomStatusText);
@@ -91,7 +97,8 @@ public class HomeActivity extends AppCompatActivity {
             intent.putExtra(RoomDetailsActivity.EXTRA_OCCUPANCY, occupancy.getText().toString());
             startActivity(intent);
         });
-        showTab(savedInstanceState == null ? 0 : savedInstanceState.getInt("selectedTab"), false);
+        int restoredTab = savedInstanceState == null ? 0 : savedInstanceState.getInt("selectedTab");
+        showTab(restoredTab == 3 ? 0 : restoredTab, false);
     }
 
     @Override
@@ -128,19 +135,6 @@ public class HomeActivity extends AppCompatActivity {
                 addText("ADV 101 · MWF · 8:00–9:30 AM · Room 202", 16);
                 addText("PROG 102 · TTh · 10:00–11:30 AM · Room 305", 16);
                 addText("NET 103 · MWF · 1:00–2:30 PM · Room 401", 16);
-                break;
-            case 3:
-                addText("Classrooms", 22);
-                addText("Room 202 · Main Bldg", 16);
-                addText("Room 305 · IT Bldg", 16);
-                addText("Room 401 · Tech Lab", 16);
-                Button signOut = new Button(this);
-                signOut.setText("Sign Out");
-                signOut.setOnClickListener(view -> {
-                    FirebaseAuth.getInstance().signOut();
-                    openSignIn();
-                });
-                tabContent.addView(signOut);
                 break;
             default:
                 break;
