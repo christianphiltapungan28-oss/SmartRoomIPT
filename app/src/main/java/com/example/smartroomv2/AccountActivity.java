@@ -15,6 +15,8 @@ import com.google.firebase.auth.FirebaseUser;
 import java.util.Map;
 
 public class AccountActivity extends AppCompatActivity {
+    static final String EXTRA_DESTINATION_TAB = "com.example.smartroomv2.account.DESTINATION_TAB";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,6 +29,7 @@ public class AccountActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_account);
         configureScreen(this, R.id.accountRoot, R.id.accountToolbar);
+        setupBottomNavigation();
         String email = user.getEmail() == null ? "" : user.getEmail();
         String name = user.getDisplayName() == null ? "" : user.getDisplayName().trim();
         String label = name.isEmpty() ? email : name;
@@ -43,6 +46,29 @@ public class AccountActivity extends AppCompatActivity {
         findViewById(R.id.manageClassrooms).setOnClickListener(view ->
                 startActivity(new Intent(this, ClassroomsActivity.class)
                         .putExtra(ClassroomsActivity.EXTRA_MANAGE, true)));
+    }
+
+    private void setupBottomNavigation() {
+        findViewById(R.id.navHome).setOnClickListener(view -> returnToTab(0));
+        findViewById(R.id.navSessions).setOnClickListener(view -> returnToTab(1));
+        findViewById(R.id.navSchedule).setOnClickListener(view -> returnToTab(2));
+        TextView accountTab = findViewById(R.id.navAccount);
+        accountTab.setSelected(true);
+        accountTab.setTextColor(getColor(R.color.home_primary));
+        View indicator = findViewById(R.id.navIndicator);
+        View container = (View) indicator.getParent();
+        container.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                              oldLeft, oldTop, oldRight, oldBottom) -> {
+            View tabRow = (View) accountTab.getParent();
+            indicator.setX(tabRow.getLeft() + accountTab.getLeft()
+                    + (accountTab.getWidth() - indicator.getWidth()) / 2f);
+            indicator.setVisibility(View.VISIBLE);
+        });
+    }
+
+    private void returnToTab(int tab) {
+        setResult(RESULT_OK, new Intent().putExtra(EXTRA_DESTINATION_TAB, tab));
+        finish();
     }
 
     @Override

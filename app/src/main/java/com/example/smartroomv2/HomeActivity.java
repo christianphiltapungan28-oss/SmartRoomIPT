@@ -8,6 +8,8 @@ import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -23,6 +25,13 @@ public class HomeActivity extends AppCompatActivity {
     private TextView[] tabs;
     private View indicator;
     private int selectedTab;
+    private final ActivityResultLauncher<Intent> accountLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                Intent data = result.getData();
+                if (result.getResultCode() != RESULT_OK || data == null) return;
+                int destination = data.getIntExtra(AccountActivity.EXTRA_DESTINATION_TAB, -1);
+                if (destination >= 0 && destination < 3) showTab(destination, false);
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,13 +72,13 @@ public class HomeActivity extends AppCompatActivity {
         String accountName = name.isEmpty() && email != null ? email : name;
         profile.setText(accountName.isEmpty() ? "?" :
                 new String(Character.toChars(Character.toUpperCase(accountName.codePointAt(0)))));
-        profile.setOnClickListener(view -> startActivity(new Intent(this, AccountActivity.class)));
+        profile.setOnClickListener(view -> openAccount());
 
         for (int index = 0; index < tabs.length; index++) {
             int tab = index;
             tabs[index].setOnClickListener(view -> {
                 if (tab == 3) {
-                    startActivity(new Intent(this, AccountActivity.class));
+                    openAccount();
                 } else {
                     showTab(tab, true);
                 }
@@ -99,6 +108,10 @@ public class HomeActivity extends AppCompatActivity {
         });
         int restoredTab = savedInstanceState == null ? 0 : savedInstanceState.getInt("selectedTab");
         showTab(restoredTab == 3 ? 0 : restoredTab, false);
+    }
+
+    private void openAccount() {
+        accountLauncher.launch(new Intent(this, AccountActivity.class));
     }
 
     @Override
