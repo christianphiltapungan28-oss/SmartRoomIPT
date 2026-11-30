@@ -221,8 +221,9 @@ public class ClassroomsActivity extends AppCompatActivity {
     private void configureScreen() {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         View root = findViewById(R.id.classroomsRoot);
-        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightStatusBars(true);
-        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightNavigationBars(true);
+        boolean lightTheme = SmartRoomApplication.isLightTheme(this);
+        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightStatusBars(lightTheme);
+        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightNavigationBars(lightTheme);
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
             Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars()
                     | WindowInsetsCompat.Type.displayCutout());

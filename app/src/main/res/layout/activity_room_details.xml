@@ -59,7 +59,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="32sp"
-                        android:textColor="@color/home_surface"
+                        android:textColor="@color/white"
                         android:textStyle="bold"
                         android:accessibilityHeading="true" />
 
@@ -83,7 +83,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/room_details_location"
                         android:textSize="14sp"
-                        android:textColor="@color/home_surface"
+                        android:textColor="@color/white"
                         android:layout_marginTop="14dp"
                         android:textStyle="bold" />
 
@@ -92,7 +92,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/room_details_landmark"
                         android:textSize="14sp"
-                        android:textColor="@color/home_surface"
+                        android:textColor="@color/white"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
 

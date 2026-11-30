@@ -1,7 +1,7 @@
 package com.example.smartroomv2;
 
-import android.content.Intent;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -9,15 +9,15 @@ import java.util.Map;
 
 final class AccountPanel {
     private final HomeActivity activity;
-    private final View manage;
     private final TextView role;
     private int roleRequest;
 
-    AccountPanel(HomeActivity activity, FirebaseUser user, Runnable logout) {
+    AccountPanel(HomeActivity activity) {
         this.activity = activity;
-        manage = activity.findViewById(R.id.manageClassrooms);
         role = activity.findViewById(R.id.accountRole);
+    }
 
+    void refreshProfile(FirebaseUser user) {
         String email = user.getEmail() == null ? "" : user.getEmail();
         String name = user.getDisplayName() == null ? "" : user.getDisplayName().trim();
         String label = name.isEmpty() ? email : name;
@@ -25,19 +25,16 @@ final class AccountPanel {
         TextView emailView = activity.findViewById(R.id.accountEmail);
         emailView.setText(email);
         emailView.setVisibility(email.isEmpty() || email.equals(label) ? View.GONE : View.VISIBLE);
-        ((TextView) activity.findViewById(R.id.accountAvatar)).setText(initials(name, email));
-
-        activity.findViewById(R.id.accountLogout).setOnClickListener(view -> logout.run());
-        manage.setOnClickListener(view ->
-                activity.startActivity(new Intent(activity, ClassroomsActivity.class)
-                        .putExtra(ClassroomsActivity.EXTRA_MANAGE, true)));
+        TextView avatar = activity.findViewById(R.id.accountAvatar);
+        ImageView photo = activity.findViewById(R.id.accountPhoto);
+        avatar.setText(initials(name, email));
+        ProfilePhoto.show(user.getUid(), photo, avatar);
     }
 
     void refreshRole() {
         FirebaseAuth auth = FirebaseAuth.getInstance();
         FirebaseUser user = auth.getCurrentUser();
-        manage.setVisibility(View.GONE);
-        role.setText("Checking role…");
+        role.setText(R.string.settings_role_loading);
         if (user == null) return;
 
         int request = ++roleRequest;
@@ -46,14 +43,11 @@ final class AccountPanel {
             if (request != roleRequest || activity.isFinishing()
                     || current == null || !user.getUid().equals(current.getUid())) return;
             if (!task.isSuccessful()) {
-                role.setText("Role unavailable");
+                role.setText(R.string.settings_role_unavailable);
                 return;
             }
             Map<String, Object> claims = task.getResult().getClaims();
-            Object assigned = claims.get("role");
-            role.setText("staff".equals(assigned) ? "Staff"
-                    : "professor".equals(assigned) ? "Professor" : "Student");
-            manage.setVisibility(canManage(claims) ? View.VISIBLE : View.GONE);
+            role.setText(roleLabel(claims));
         });
     }
 
@@ -63,8 +57,15 @@ final class AccountPanel {
                 && ("staff".equals(role) || "professor".equals(role));
     }
 
-    private static String initials(String name, String email) {
-        if (name.isEmpty()) return email.isEmpty() ? "?" : initial(email);
+    static String roleLabel(Map<String, Object> claims) {
+        Object assigned = claims.get("role");
+        return "staff".equals(assigned) ? "Staff"
+                : "professor".equals(assigned) ? "Professor" : "Student";
+    }
+
+    static String initials(String name, String email) {
+        name = name == null ? "" : name.trim();
+        if (name.isEmpty()) return email == null || email.isEmpty() ? "?" : initial(email);
         String[] words = name.split("\\s+");
         return initial(words[0]) + (words.length > 1 ? initial(words[words.length - 1]) : "");
     }

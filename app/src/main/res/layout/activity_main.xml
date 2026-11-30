@@ -19,6 +19,7 @@
             android:layout_marginBottom="24dp"
             android:adjustViewBounds="true"
             android:scaleType="fitStart"
+            android:background="@drawable/home_logo_backplate"
             android:src="@drawable/smartroom_logo"
             android:contentDescription="SmartRoom Logo" />
 
@@ -67,7 +68,7 @@
             android:layout_marginBottom="6dp"
             android:labelFor="@+id/emailInput"
             android:text="Email address"
-            android:textColor="#1D4ED8"
+            android:textColor="@color/home_primary"
             android:textStyle="bold" />
 
         <EditText
@@ -80,8 +81,8 @@
             android:hint="you@example.com"
             android:inputType="textEmailAddress"
             android:paddingHorizontal="16dp"
-            android:textColor="#0F2D57"
-            android:textColorHint="#94A3B8"
+            android:textColor="@color/home_ink"
+            android:textColorHint="@color/home_muted"
             android:textSize="15sp" />
 
         <TextView
@@ -90,7 +91,7 @@
             android:layout_marginBottom="6dp"
             android:labelFor="@+id/passwordInput"
             android:text="Password"
-            android:textColor="#0F2D57"
+            android:textColor="@color/home_ink"
             android:textStyle="bold" />
 
         <FrameLayout
@@ -109,8 +110,8 @@
                 android:inputType="textPassword"
                 android:paddingHorizontal="16dp"
                 android:paddingEnd="70dp"
-                android:textColor="#0F2D57"
-                android:textColorHint="#94A3B8"
+                android:textColor="@color/home_ink"
+                android:textColorHint="@color/home_muted"
                 android:textSize="15sp" />
 
             <TextView
@@ -123,7 +124,7 @@
                 android:gravity="center"
                 android:paddingHorizontal="16dp"
                 android:text="Show"
-                android:textColor="#1D4ED8"
+                android:textColor="@color/home_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -150,7 +151,7 @@
             android:minHeight="48dp"
             android:text="Don’t have an account? Create an account"
             android:textAllCaps="false"
-            android:textColor="#1D4ED8" />
+            android:textColor="@color/home_primary" />
 
     </LinearLayout>
 

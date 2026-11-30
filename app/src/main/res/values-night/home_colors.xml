@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="home_background">#10182B</color>
+    <color name="home_surface">#192540</color>
+    <color name="home_ink">#EEF3FF</color>
+    <color name="home_muted">#B4C0D8</color>
+    <color name="home_primary">#93BAFF</color>
+    <color name="home_soft">#233A62</color>
+    <color name="home_outline">#354766</color>
+    <color name="home_status">#204939</color>
+    <color name="home_status_ink">#C2F4DB</color>
+    <color name="home_action">#2459B7</color>
+    <color name="home_error">#FFB4AB</color>
+    <color name="home_logo_surface">#E8F0FF</color>
+    <color name="auth_background_end">#1C3051</color>
+</resources>

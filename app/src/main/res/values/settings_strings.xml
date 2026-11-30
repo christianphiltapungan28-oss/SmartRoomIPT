@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_profile_details">Profile Details</string>
+    <string name="settings_profile_photo">Profile photo</string>
+    <string name="settings_change_photo">Add or change photo</string>
+    <string name="settings_photo_local">Photo is saved on this device.</string>
+    <string name="settings_username">Username</string>
+    <string name="settings_save_username">Save username</string>
+    <string name="settings_email_format">Email · %1$s</string>
+    <string name="settings_role_format">Role · %1$s</string>
+    <string name="settings_role_loading">Checking role…</string>
+    <string name="settings_role_unavailable">Role unavailable</string>
+    <string name="settings_username_required">Enter a username.</string>
+    <string name="settings_username_saved">Username saved.</string>
+    <string name="settings_username_error">Could not save your username. Try again.</string>
+    <string name="settings_photo_saved">Profile photo saved.</string>
+    <string name="settings_photo_error">Could not save this photo. Choose another image.</string>
+    <string name="settings_account_section">Account</string>
+    <string name="settings_privacy">Privacy Policy</string>
+    <string name="settings_privacy_missing">A SmartRoom privacy policy has not been published yet.</string>
+    <string name="settings_dark_mode">Dark mode</string>
+    <string name="settings_theme_format">Dark mode · %1$s</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_english">Language · English</string>
+    <string name="settings_english">English</string>
+    <string name="settings_manage_classrooms">Manage Classrooms</string>
+    <string name="settings_log_out">Log out</string>
+    <string-array name="settings_theme_options">
+        <item>System default</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+</resources>

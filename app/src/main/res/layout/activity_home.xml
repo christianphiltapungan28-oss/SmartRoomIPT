@@ -23,6 +23,7 @@
             android:layout_height="52dp"
             android:scaleType="fitCenter"
             android:src="@drawable/smartroom_logo"
+            android:background="@drawable/home_logo_backplate"
             android:contentDescription="SmartRoom" />
 
         <Space
@@ -109,7 +110,7 @@
                             android:layout_height="wrap_content"
                             android:text="MH 202"
                             android:textSize="30sp"
-                            android:textColor="@color/home_surface"
+                            android:textColor="@color/white"
                             android:id="@+id/roomNumberText"
                             android:layout_weight="1"
                             android:textStyle="bold" />
@@ -132,7 +133,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/figma_home_class_section"
                         android:textSize="17sp"
-                        android:textColor="@color/home_surface"
+                        android:textColor="@color/white"
                         android:id="@+id/classSectionText"
                         android:layout_marginTop="8dp" />
 
@@ -156,7 +157,7 @@
                         android:layout_height="wrap_content"
                         android:text="28 of 42 students present"
                         android:textSize="14sp"
-                        android:textColor="@color/home_surface"
+                        android:textColor="@color/white"
                         android:id="@+id/attendanceText"
                         android:layout_marginTop="12dp" />
 
@@ -168,7 +169,7 @@
                         android:minHeight="48dp"
                         android:text="View room details"
                         android:textAllCaps="false"
-                        android:textColor="@color/home_surface"
+                        android:textColor="@color/white"
                         android:layout_marginTop="10dp"
                         app:strokeColor="@color/home_room_text" />
                 </LinearLayout>
