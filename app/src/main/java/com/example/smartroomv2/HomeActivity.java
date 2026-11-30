@@ -8,8 +8,6 @@ import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,19 +17,16 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 public class HomeActivity extends AppCompatActivity {
+    private static final int ACCOUNT_TAB = 3;
+
     private ScrollView homeScroll;
     private View homeContent;
     private LinearLayout tabContent;
     private TextView[] tabs;
     private View indicator;
     private int selectedTab;
-    private final ActivityResultLauncher<Intent> accountLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(), result -> {
-                Intent data = result.getData();
-                if (result.getResultCode() != RESULT_OK || data == null) return;
-                int destination = data.getIntExtra(AccountActivity.EXTRA_DESTINATION_TAB, -1);
-                if (destination >= 0 && destination < 3) showTab(destination, false);
-            });
+    private View accountContent;
+    private AccountPanel accountPanel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,6 +52,11 @@ public class HomeActivity extends AppCompatActivity {
         homeScroll = findViewById(R.id.homeScroll);
         homeContent = findViewById(R.id.homeContent);
         tabContent = findViewById(R.id.tabContent);
+        accountContent = findViewById(R.id.accountRoot);
+        accountPanel = new AccountPanel(this, user, () -> {
+            FirebaseAuth.getInstance().signOut();
+            openSignIn();
+        });
         indicator = findViewById(R.id.navIndicator);
         tabs = new TextView[] {
                 findViewById(R.id.navHome), findViewById(R.id.navSessions),
@@ -72,17 +72,11 @@ public class HomeActivity extends AppCompatActivity {
         String accountName = name.isEmpty() && email != null ? email : name;
         profile.setText(accountName.isEmpty() ? "?" :
                 new String(Character.toChars(Character.toUpperCase(accountName.codePointAt(0)))));
-        profile.setOnClickListener(view -> openAccount());
+        profile.setOnClickListener(view -> showTab(ACCOUNT_TAB, true));
 
         for (int index = 0; index < tabs.length; index++) {
             int tab = index;
-            tabs[index].setOnClickListener(view -> {
-                if (tab == 3) {
-                    openAccount();
-                } else {
-                    showTab(tab, true);
-                }
-            });
+            tabs[index].setOnClickListener(view -> showTab(tab, true));
         }
         View navContainer = (View) indicator.getParent();
         navContainer.addOnLayoutChangeListener((view, left, top, right, bottom,
@@ -107,11 +101,13 @@ public class HomeActivity extends AppCompatActivity {
             startActivity(intent);
         });
         int restoredTab = savedInstanceState == null ? 0 : savedInstanceState.getInt("selectedTab");
-        showTab(restoredTab == 3 ? 0 : restoredTab, false);
+        showTab(restoredTab, false);
     }
 
-    private void openAccount() {
-        accountLauncher.launch(new Intent(this, AccountActivity.class));
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (selectedTab == ACCOUNT_TAB && accountPanel != null) accountPanel.refreshRole();
     }
 
     @Override
@@ -121,6 +117,7 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void showTab(int index, boolean animate) {
+        boolean openingAccount = index == ACCOUNT_TAB && selectedTab != ACCOUNT_TAB;
         selectedTab = index;
         for (int i = 0; i < tabs.length; i++) {
             boolean active = i == index;
@@ -131,7 +128,10 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         homeContent.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
-        tabContent.setVisibility(index == 0 ? View.GONE : View.VISIBLE);
+        tabContent.setVisibility(index == 1 || index == 2 ? View.VISIBLE : View.GONE);
+        homeScroll.setVisibility(index == ACCOUNT_TAB ? View.GONE : View.VISIBLE);
+        accountContent.setVisibility(index == ACCOUNT_TAB ? View.VISIBLE : View.GONE);
+        if (openingAccount && animate) accountPanel.refreshRole();
         tabContent.removeAllViews();
         if (animate) {
             homeScroll.scrollTo(0, 0);

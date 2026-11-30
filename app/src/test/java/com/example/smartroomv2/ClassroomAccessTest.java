@@ -11,12 +11,12 @@ import org.junit.Test;
 public class ClassroomAccessTest {
     @Test
     public void managementRequiresAnApprovedProfessorOrStaffRole() {
-        assertFalse(AccountActivity.canManage(Collections.emptyMap()));
-        assertFalse(AccountActivity.canManage(claims("student", true)));
-        assertFalse(AccountActivity.canManage(claims("staff", false)));
-        assertFalse(AccountActivity.canManage(claims("professor", "true")));
-        assertTrue(AccountActivity.canManage(claims("staff", true)));
-        assertTrue(AccountActivity.canManage(claims("professor", true)));
+        assertFalse(AccountPanel.canManage(Collections.emptyMap()));
+        assertFalse(AccountPanel.canManage(claims("student", true)));
+        assertFalse(AccountPanel.canManage(claims("staff", false)));
+        assertFalse(AccountPanel.canManage(claims("professor", "true")));
+        assertTrue(AccountPanel.canManage(claims("staff", true)));
+        assertTrue(AccountPanel.canManage(claims("professor", true)));
     }
 
     private static Map<String, Object> claims(String role, Object approved) {

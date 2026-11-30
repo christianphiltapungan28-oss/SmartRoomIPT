@@ -294,5 +294,7 @@
         </LinearLayout>
     </ScrollView>
 
+    <include layout="@layout/activity_account" />
+
     <include layout="@layout/view_bottom_navigation" />
 </LinearLayout>

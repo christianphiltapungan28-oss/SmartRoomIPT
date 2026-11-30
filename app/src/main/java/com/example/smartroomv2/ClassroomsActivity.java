@@ -13,6 +13,10 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DataSnapshot;
@@ -52,7 +56,7 @@ public class ClassroomsActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_classrooms);
-        AccountActivity.configureScreen(this, R.id.classroomsRoot, R.id.classroomsToolbar);
+        configureScreen();
         search = findViewById(R.id.classroomSearch);
         rows = findViewById(R.id.classroomRows);
         status = findViewById(R.id.classroomStatus);
@@ -73,7 +77,7 @@ public class ClassroomsActivity extends AppCompatActivity {
         user.getIdToken(true).addOnCompleteListener(task -> {
             FirebaseUser current = auth.getCurrentUser();
             if (isFinishing() || isDestroyed() || current == null || !user.getUid().equals(current.getUid())) return;
-            if (!task.isSuccessful() || !AccountActivity.canManage(task.getResult().getClaims())) {
+            if (!task.isSuccessful() || !AccountPanel.canManage(task.getResult().getClaims())) {
                 status.setText("Classroom management access unavailable.");
                 return;
             }
@@ -212,5 +216,21 @@ public class ClassroomsActivity extends AppCompatActivity {
                         room.getRef().removeValue().addOnFailureListener(this, error ->
                                 Toast.makeText(this, "Could not delete classroom.", Toast.LENGTH_SHORT).show()))
                 .show();
+    }
+
+    private void configureScreen() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        View root = findViewById(R.id.classroomsRoot);
+        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightStatusBars(true);
+        WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightNavigationBars(true);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            Insets safe = insets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(safe.left, safe.top, safe.right, safe.bottom);
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
+        Toolbar toolbar = findViewById(R.id.classroomsToolbar);
+        toolbar.setNavigationOnClickListener(view -> finish());
     }
 }
