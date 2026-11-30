@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:background="@color/home_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:minHeight="72dp"
+        android:background="@color/home_background">
+
+        <ImageView
+            android:layout_width="156dp"
+            android:layout_height="52dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/smartroom_logo"
+            android:contentDescription="SmartRoom" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:text=""
+            android:textSize="18sp"
+            android:textColor="@color/home_primary"
+            android:id="@+id/profileButton"
+            android:background="@drawable/home_avatar"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:contentDescription="Account" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/homeScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="22dp"
+            android:paddingBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/homeContent">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Welcome!"
+                    android:textSize="28sp"
+                    android:textColor="@color/home_ink"
+                    android:textStyle="bold"
+                    android:id="@+id/greetingText" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Your classroom at a glance"
+                    android:textSize="15sp"
+                    android:textColor="@color/home_muted"
+                    android:layout_marginTop="4dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="20dp"
+                    android:padding="20dp"
+                    android:background="@drawable/home_room_card">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Current classroom"
+                        android:textSize="13sp"
+                        android:textColor="@color/home_room_text"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="4dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:text="MH 202"
+                            android:textSize="30sp"
+                            android:textColor="@color/home_surface"
+                            android:id="@+id/roomNumberText"
+                            android:layout_weight="1"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="In class"
+                            android:textSize="13sp"
+                            android:textColor="@color/home_status_ink"
+                            android:id="@+id/roomStatusText"
+                            android:background="@drawable/home_status"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/figma_home_class_section"
+                        android:textSize="17sp"
+                        android:textColor="@color/home_surface"
+                        android:id="@+id/classSectionText"
+                        android:layout_marginTop="8dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Prof. Maubert Fred Y."
+                        android:textSize="14sp"
+                        android:textColor="@color/home_room_text"
+                        android:id="@+id/professorText"
+                        android:layout_marginTop="2dp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:background="#4773B5" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="28 of 42 students present"
+                        android:textSize="14sp"
+                        android:textColor="@color/home_surface"
+                        android:id="@+id/attendanceText"
+                        android:layout_marginTop="12dp" />
+
+                    <Button
+                        android:id="@+id/findRoomButton"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="View room details"
+                        android:textAllCaps="false"
+                        android:textColor="@color/home_surface"
+                        android:layout_marginTop="10dp"
+                        app:strokeColor="@color/home_room_text" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quick access"
+                    android:textSize="20sp"
+                    android:textColor="@color/home_ink"
+                    android:textStyle="bold"
+                    android:layout_marginTop="22dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="5dp">
+
+                    <Button
+                        android:id="@+id/attendanceButton"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Attendance"
+                        android:textAllCaps="false"
+                        android:textColor="@color/home_primary"
+                        android:layout_weight="1"
+                        app:backgroundTint="@color/home_surface"
+                        app:strokeColor="@color/home_outline" />
+
+                    <Space
+                        android:layout_width="10dp"
+                        android:layout_height="1dp" />
+
+                    <Button
+                        android:id="@+id/classroomsButton"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="Classrooms"
+                        android:textAllCaps="false"
+                        android:textColor="@color/home_primary"
+                        android:layout_weight="1"
+                        app:backgroundTint="@color/home_surface"
+                        app:strokeColor="@color/home_outline" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="15dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Next class"
+                        android:textSize="20sp"
+                        android:textColor="@color/home_ink"
+                        android:textStyle="bold" />
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/viewAllButton"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="View all"
+                        android:textAllCaps="false"
+                        android:textColor="@color/home_primary" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/classMs102Button"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="64dp"
+                    android:text="@string/figma_home_ms_102"
+                    android:textAllCaps="false"
+                    android:textColor="@color/home_ink"
+                    android:layout_marginTop="6dp"
+                    android:paddingStart="16dp"
+                    android:gravity="start|center_vertical"
+                    app:backgroundTint="@color/home_surface"
+                    app:strokeColor="@color/home_outline" />
+
+                <Button
+                    android:id="@+id/classAdv101Button"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="64dp"
+                    android:text="@string/figma_home_adv_101"
+                    android:textAllCaps="false"
+                    android:textColor="@color/home_ink"
+                    android:layout_marginTop="6dp"
+                    android:paddingStart="16dp"
+                    android:gravity="start|center_vertical"
+                    app:backgroundTint="@color/home_surface"
+                    app:strokeColor="@color/home_outline" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/tabContent"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/home_surface">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:text="@string/nav_home"
+                android:textSize="13sp"
+                android:textColor="@color/home_muted"
+                android:id="@+id/navHome"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:text="@string/nav_sessions"
+                android:textSize="13sp"
+                android:textColor="@color/home_muted"
+                android:id="@+id/navSessions"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:text="@string/nav_schedule"
+                android:textSize="13sp"
+                android:textColor="@color/home_muted"
+                android:id="@+id/navSchedule"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:text="@string/nav_account"
+                android:textSize="13sp"
+                android:textColor="@color/home_muted"
+                android:id="@+id/navAccount"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/navIndicator"
+            android:layout_width="24dp"
+            android:layout_height="3dp"
+            android:background="@color/home_primary"
+            android:importantForAccessibility="no"
+            android:visibility="invisible" />
+    </FrameLayout>
+</LinearLayout>

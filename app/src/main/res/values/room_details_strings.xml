@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="room_details_title">Room details</string>
+    <string name="room_details_back">Back</string>
+    <string name="room_details_unavailable">Room details unavailable</string>
+    <string name="room_details_location">Building and floor unknown</string>
+    <string name="room_details_landmark">Nearby landmark unavailable</string>
+    <string name="room_details_status_unknown">Status unknown</string>
+    <string name="room_details_in_class">In class</string>
+    <string name="room_details_available">Available</string>
+    <string name="room_details_current_class">Current class</string>
+    <string name="room_details_subject_unknown">Subject code and name unavailable</string>
+    <string name="room_details_section_format">Section · %1$s</string>
+    <string name="room_details_instructor_format">Instructor · %1$s</string>
+    <string name="room_details_field_unknown">Unknown</string>
+    <string name="room_details_time_unknown">Scheduled start and end times unavailable</string>
+    <string name="room_details_occupancy">Occupancy</string>
+    <string name="room_details_occupancy_unknown">Occupancy unknown</string>
+    <string name="room_details_capacity_unknown">Room capacity unknown</string>
+    <string name="room_details_updated_unknown">Last updated · Unknown</string>
+    <string name="room_details_up_next">Up next</string>
+    <string name="room_details_next_unknown">Next subject, section, and start time unavailable</string>
+    <string name="room_details_free_unknown">Expected to become free · Unknown</string>
+</resources>

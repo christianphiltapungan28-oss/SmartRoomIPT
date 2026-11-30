@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/roomDetailsRoot"
+    android:background="@color/home_background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/roomDetailsToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        app:title="@string/room_details_title"
+        app:titleTextColor="@color/home_ink"
+        app:navigationContentDescription="@string/room_details_back"
+        app:navigationIcon="@drawable/ic_room_details_back" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/room_details_unavailable"
+                android:textSize="20sp"
+                android:textColor="@color/home_ink"
+                android:textStyle="bold"
+                android:accessibilityHeading="true"
+                android:id="@+id/roomDetailsUnavailable"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:id="@+id/roomDetailsContent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/home_room_card"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/detailsRoomNumber"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="32sp"
+                        android:textColor="@color/home_surface"
+                        android:textStyle="bold"
+                        android:accessibilityHeading="true" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/room_details_status_unknown"
+                        android:textSize="14sp"
+                        android:textColor="@color/home_status_ink"
+                        android:layout_marginTop="8dp"
+                        android:id="@+id/detailsRoomStatus"
+                        android:textStyle="bold"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:background="@drawable/home_status" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/room_details_location"
+                        android:textSize="14sp"
+                        android:textColor="@color/home_surface"
+                        android:layout_marginTop="14dp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/room_details_landmark"
+                        android:textSize="14sp"
+                        android:textColor="@color/home_surface"
+                        android:layout_marginTop="4dp" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    app:cardBackgroundColor="@color/home_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/home_outline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_current_class"
+                            android:textSize="20sp"
+                            android:textColor="@color/home_ink"
+                            android:textStyle="bold"
+                            android:accessibilityHeading="true" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_subject_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_field_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp"
+                            android:id="@+id/detailsClassSection" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_field_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp"
+                            android:id="@+id/detailsInstructor" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_time_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    app:cardBackgroundColor="@color/home_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/home_outline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_occupancy"
+                            android:textSize="20sp"
+                            android:textColor="@color/home_ink"
+                            android:textStyle="bold"
+                            android:accessibilityHeading="true" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_occupancy_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_ink"
+                            android:layout_marginTop="8dp"
+                            android:id="@+id/detailsOccupancy"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_capacity_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp"
+                            android:id="@+id/detailsCapacityUnknown" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_updated_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    app:cardBackgroundColor="@color/home_surface"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="@color/home_outline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_up_next"
+                            android:textSize="20sp"
+                            android:textColor="@color/home_ink"
+                            android:textStyle="bold"
+                            android:accessibilityHeading="true" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_next_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/room_details_free_unknown"
+                            android:textSize="14sp"
+                            android:textColor="@color/home_muted"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

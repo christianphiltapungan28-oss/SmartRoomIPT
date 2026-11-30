@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="home_background">#F1F6FC</color>
+    <color name="home_surface">#FFFFFF</color>
+    <color name="home_ink">#111D42</color>
+    <color name="home_muted">#52637E</color>
+    <color name="home_primary">#1956C7</color>
+    <color name="home_soft">#E8F0FF</color>
+    <color name="home_outline">#DCE6F4</color>
+    <color name="home_room_text">#E4EEFF</color>
+    <color name="home_status">#DDF5E8</color>
+    <color name="home_status_ink">#145D40</color>
+</resources>
