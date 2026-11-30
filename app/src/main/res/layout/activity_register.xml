@@ -19,7 +19,6 @@
             android:layout_marginBottom="24dp"
             android:adjustViewBounds="true"
             android:scaleType="fitStart"
-            android:background="@drawable/home_logo_backplate"
             android:src="@drawable/smartroom_logo"
             android:contentDescription="SmartRoom Logo" />
 

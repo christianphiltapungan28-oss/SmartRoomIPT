@@ -12,6 +12,5 @@
     <color name="home_status_ink">#145D40</color>
     <color name="home_action">#1956C7</color>
     <color name="home_error">#A5261F</color>
-    <color name="home_logo_surface">#00000000</color>
     <color name="auth_background_end">#D3E8FC</color>
 </resources>

@@ -23,7 +23,6 @@
             android:layout_height="52dp"
             android:scaleType="fitCenter"
             android:src="@drawable/smartroom_logo"
-            android:background="@drawable/home_logo_backplate"
             android:contentDescription="SmartRoom" />
 
         <Space
