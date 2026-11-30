@@ -30,18 +30,15 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
 
-        <TextView
+        <ImageButton
+            android:id="@+id/notificationsButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:text=""
-            android:textSize="18sp"
-            android:textColor="@color/home_primary"
-            android:id="@+id/profileButton"
-            android:background="@drawable/home_avatar"
-            android:foreground="?attr/selectableItemBackgroundBorderless"
-            android:gravity="center"
-            android:textStyle="bold"
-            android:contentDescription="Account" />
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/notifications_title"
+            android:scaleType="center"
+            android:src="@drawable/ic_notifications"
+            app:tint="@color/home_primary" />
     </LinearLayout>
 
     <ScrollView

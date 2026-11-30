@@ -1,7 +1,9 @@
 <resources>
     <string name="app_name">SmartRoomV2</string>
     <string name="nav_home">Home</string>
-    <string name="nav_sessions">Sessions</string>
+    <string name="nav_sessions">Classes now</string>
     <string name="nav_schedule">Schedule</string>
     <string name="nav_account">Account</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_empty">No notifications yet.</string>
 </resources>

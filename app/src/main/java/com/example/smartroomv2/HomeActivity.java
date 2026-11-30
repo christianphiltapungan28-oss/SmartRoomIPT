@@ -1,7 +1,6 @@
 package com.example.smartroomv2;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -13,6 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
@@ -22,7 +22,7 @@ public class HomeActivity extends AppCompatActivity {
     private ScrollView homeScroll;
     private View homeContent;
     private LinearLayout tabContent;
-    private TextView[] tabs;
+    private View[] tabs;
     private View indicator;
     private int selectedTab;
     private View accountContent;
@@ -58,7 +58,7 @@ public class HomeActivity extends AppCompatActivity {
             openSignIn();
         });
         indicator = findViewById(R.id.navIndicator);
-        tabs = new TextView[] {
+        tabs = new View[] {
                 findViewById(R.id.navHome), findViewById(R.id.navSessions),
                 findViewById(R.id.navSchedule), findViewById(R.id.navAccount)
         };
@@ -72,7 +72,15 @@ public class HomeActivity extends AppCompatActivity {
         String accountName = name.isEmpty() && email != null ? email : name;
         profile.setText(accountName.isEmpty() ? "?" :
                 new String(Character.toChars(Character.toUpperCase(accountName.codePointAt(0)))));
-        profile.setOnClickListener(view -> showTab(ACCOUNT_TAB, true));
+        View.OnClickListener openAccount = view -> showTab(ACCOUNT_TAB, true);
+        profile.setOnClickListener(openAccount);
+        findViewById(R.id.navAccountLabel).setOnClickListener(openAccount);
+        findViewById(R.id.notificationsButton).setOnClickListener(view ->
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.notifications_title)
+                        .setMessage(R.string.notifications_empty)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show());
 
         for (int index = 0; index < tabs.length; index++) {
             int tab = index;
@@ -120,11 +128,7 @@ public class HomeActivity extends AppCompatActivity {
         boolean openingAccount = index == ACCOUNT_TAB && selectedTab != ACCOUNT_TAB;
         selectedTab = index;
         for (int i = 0; i < tabs.length; i++) {
-            boolean active = i == index;
-            int color = getColor(active ? R.color.home_primary : R.color.home_muted);
-            tabs[i].setSelected(active);
-            tabs[i].setTextColor(color);
-            tabs[i].setCompoundDrawableTintList(ColorStateList.valueOf(color));
+            tabs[i].setSelected(i == index);
         }
 
         homeContent.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
@@ -156,7 +160,7 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void positionIndicator(boolean animate) {
-        TextView tab = tabs[selectedTab];
+        View tab = tabs[selectedTab];
         if (tab.getWidth() == 0 || indicator.getWidth() == 0) {
             return;
         }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/home_surface">
@@ -7,56 +8,87 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:text="@string/nav_home"
-            android:textSize="13sp"
-            android:textColor="@color/home_muted"
+        <LinearLayout
             android:id="@+id/navHome"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:textStyle="bold" />
+            style="@style/SmartRoom.BottomNavTab"
+            android:contentDescription="@string/nav_home">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:text="@string/nav_sessions"
-            android:textSize="13sp"
-            android:textColor="@color/home_muted"
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_home"
+                app:tint="@color/home_nav_tint" />
+
+            <TextView
+                style="@style/SmartRoom.BottomNavLabel"
+                android:text="@string/nav_home" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/navSessions"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:textStyle="bold" />
+            style="@style/SmartRoom.BottomNavTab"
+            android:contentDescription="@string/nav_sessions">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:text="@string/nav_schedule"
-            android:textSize="13sp"
-            android:textColor="@color/home_muted"
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_classes"
+                app:tint="@color/home_nav_tint" />
+
+            <TextView
+                style="@style/SmartRoom.BottomNavLabel"
+                android:text="@string/nav_sessions" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/navSchedule"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:textStyle="bold" />
+            style="@style/SmartRoom.BottomNavTab"
+            android:contentDescription="@string/nav_schedule">
 
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:text="@string/nav_account"
-            android:textSize="13sp"
-            android:textColor="@color/home_muted"
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:duplicateParentState="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_nav_schedule"
+                app:tint="@color/home_nav_tint" />
+
+            <TextView
+                style="@style/SmartRoom.BottomNavLabel"
+                android:text="@string/nav_schedule" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/navAccount"
-            android:layout_weight="1"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center"
-            android:textStyle="bold" />
+            style="@style/SmartRoom.BottomNavTab"
+            android:contentDescription="@string/nav_account">
+
+            <TextView
+                android:id="@+id/profileButton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="@drawable/home_avatar"
+                android:duplicateParentState="true"
+                android:focusable="false"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:textColor="@color/home_nav_tint"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/navAccountLabel"
+                style="@style/SmartRoom.BottomNavLabel"
+                android:focusable="false"
+                android:text="@string/nav_account" />
+        </LinearLayout>
     </LinearLayout>
 
     <View
