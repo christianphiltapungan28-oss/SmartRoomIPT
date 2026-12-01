@@ -20,17 +20,33 @@ public class RoomSessionTest {
     }
 
     @Test public void occupiedAndVacantUseOneTimestampedSession() {
-        Map<String, Object> occupied = RoomSession.update(true, 28, "  Prof. Test  ");
+        Map<String, Object> occupied = RoomSession.update(true, 28, "  Prof. Test  ", " ADV 101 ", 540, 630);
         assertEquals("occupied", occupied.get("status"));
         assertEquals(28, occupied.get("headcount"));
         assertEquals("Prof. Test", occupied.get("professor"));
+        assertEquals("ADV 101", occupied.get("subject"));
+        assertEquals(540, occupied.get("startMinute"));
+        assertEquals(630, occupied.get("endMinute"));
         assertEquals(ServerValue.TIMESTAMP, occupied.get("updatedAt"));
 
-        Map<String, Object> vacant = RoomSession.update(false, 28, "Prof. Test");
+        Map<String, Object> vacant = RoomSession.update(false, 28, "Prof. Test", "ADV 101", 540, 630);
         assertEquals("vacant", vacant.get("status"));
         assertEquals(0, vacant.get("headcount"));
         assertEquals("", vacant.get("professor"));
+        assertFalse(vacant.containsKey("subject"));
+        assertFalse(vacant.containsKey("startMinute"));
+        assertFalse(vacant.containsKey("endMinute"));
         assertEquals(ServerValue.TIMESTAMP, vacant.get("updatedAt"));
+    }
+
+    @Test public void occupiedSessionRequiresSubjectAndSameDayTimeRange() {
+        assertTrue(RoomSession.validTimeRange(0, 1439));
+        assertFalse(RoomSession.validTimeRange(540, 540));
+        assertFalse(RoomSession.validTimeRange(630, 540));
+        assertFalse(RoomSession.validTimeRange(-1, 540));
+        assertFalse(RoomSession.validTimeRange(540, 1440));
+        assertThrows(IllegalArgumentException.class, () -> RoomSession.update(true, 1, "", "  ", 540, 630));
+        assertThrows(IllegalArgumentException.class, () -> RoomSession.update(true, 1, "", "ADV 101", 540, -1));
     }
 
     @Test public void absentSessionDefaultsToVacant() {

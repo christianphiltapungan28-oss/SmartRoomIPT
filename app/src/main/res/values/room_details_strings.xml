@@ -8,11 +8,9 @@
     <string name="room_details_in_class">In class</string>
     <string name="room_details_available">Available</string>
     <string name="room_details_current_class">Current class</string>
-    <string name="room_details_subject_unknown">Subject code and name unavailable</string>
     <string name="room_details_section_format">Section · %1$s</string>
     <string name="room_details_instructor_format">Instructor · %1$s</string>
     <string name="room_details_field_unknown">Unknown</string>
-    <string name="room_details_time_unknown">Scheduled start and end times unavailable</string>
     <string name="room_details_occupancy">Occupancy</string>
     <string name="room_details_occupancy_unknown">Occupancy unknown</string>
     <string name="room_details_capacity_unknown">Room capacity unknown</string>

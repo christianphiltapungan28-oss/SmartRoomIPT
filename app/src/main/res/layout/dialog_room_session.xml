@@ -50,6 +50,35 @@
             android:id="@+id/occupiedSessionFields">
 
             <EditText
+                android:id="@+id/sessionSubject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="@string/classroom_subject"
+                android:inputType="textCapSentences"
+                android:textColor="@color/home_ink"
+                android:textColorHint="@color/home_muted"
+                android:maxLength="120" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sessionStart"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/classroom_start_time"
+                android:textAllCaps="false" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sessionEnd"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/classroom_end_time"
+                android:textAllCaps="false" />
+
+            <EditText
                 android:id="@+id/sessionHeadcount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

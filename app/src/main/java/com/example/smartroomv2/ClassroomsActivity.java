@@ -1,6 +1,7 @@
 package com.example.smartroomv2;
 
 import android.content.Intent;
+import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -35,6 +36,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.IntConsumer;
 import static com.example.smartroomv2.RoomSession.field;
 
 public class ClassroomsActivity extends AppCompatActivity {
@@ -160,6 +162,11 @@ public class ClassroomsActivity extends AppCompatActivity {
             TextView location = row.findViewById(R.id.classroomBuilding);
             location.setText(building.isEmpty() ? "Building unavailable" : building);
             session.showBadge(row.findViewById(R.id.classroomBadge));
+            TextView subject = row.findViewById(R.id.classroomSubject);
+            if (session.isOccupied()) {
+                subject.setText(session.subjectAndTime(this));
+                subject.setVisibility(View.VISIBLE);
+            }
             TextView professor = row.findViewById(R.id.classroomProfessor);
             professor.setVisibility(session.isOccupied() && !session.professor.isEmpty() ? View.VISIBLE : View.GONE);
             professor.setText(getString(R.string.classroom_professor_format, session.professor));
@@ -173,6 +180,7 @@ public class ClassroomsActivity extends AppCompatActivity {
                         ? getString(R.string.classroom_headcount_format, session.headcount)
                         : getString(R.string.classroom_headcount_capacity_format, session.headcount, capacity));
             }
+            ((TextView) row.findViewById(R.id.classroomUpdated)).setText(session.lastUpdated(this));
             row.setOnClickListener(view -> {
                 if (manage) editSession(room, session, capacity);
                 else startActivity(new Intent(this, RoomDetailsActivity.class)
@@ -209,12 +217,31 @@ public class ClassroomsActivity extends AppCompatActivity {
         View fields = form.findViewById(R.id.occupiedSessionFields);
         EditText headcount = form.findViewById(R.id.sessionHeadcount);
         EditText professor = form.findViewById(R.id.sessionProfessor);
+        EditText subject = form.findViewById(R.id.sessionSubject);
+        Button start = form.findViewById(R.id.sessionStart);
+        Button end = form.findViewById(R.id.sessionEnd);
+        int[] times = {
+            session.isOccupied() && session.startMinute != null ? session.startMinute : -1,
+            session.isOccupied() && session.endMinute != null ? session.endMinute : -1
+        };
+        updateTimeButton(start, R.string.classroom_start_time, times[0]);
+        updateTimeButton(end, R.string.classroom_end_time, times[1]);
+        start.setOnClickListener(view -> pickTime(times[0], minute -> {
+            times[0] = minute;
+            updateTimeButton(start, R.string.classroom_start_time, minute);
+            end.setError(null);
+        }));
+        end.setOnClickListener(view -> pickTime(times[1] >= 0 ? times[1] : times[0], minute -> {
+            times[1] = minute;
+            updateTimeButton(end, R.string.classroom_end_time, minute);
+        }));
         TextView capacityLabel = form.findViewById(R.id.sessionCapacity);
         capacityLabel.setVisibility(capacity == null ? View.GONE : View.VISIBLE);
         if (capacity != null) capacityLabel.setText(getString(R.string.classroom_capacity_format, capacity));
         if (session.isOccupied()) {
             if (session.headcount != null) headcount.setText(String.valueOf(session.headcount));
             professor.setText(session.professor);
+            subject.setText(session.subject);
         }
         if (professor.length() == 0) professor.setText(professorName);
         choices.check(session.isVacant() ? R.id.sessionVacant : R.id.sessionOccupied);
@@ -232,6 +259,13 @@ public class ClassroomsActivity extends AppCompatActivity {
         Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         save.setOnClickListener(view -> {
             boolean occupied = choices.getCheckedRadioButtonId() == R.id.sessionOccupied;
+            String title = subject.getText().toString().trim();
+            if (occupied && title.isEmpty()) {
+                subject.setError(getString(R.string.classroom_subject_required));
+                subject.requestFocus();
+                return;
+            }
+            if (occupied && !validateSessionTimes(start, end, times[0], times[1])) return;
             int count;
             try {
                 count = occupied ? RoomSession.parseHeadcount(headcount.getText().toString(), capacity) : 0;
@@ -246,7 +280,7 @@ public class ClassroomsActivity extends AppCompatActivity {
                 return;
             }
             save.setEnabled(false);
-            Map<String, Object> update = RoomSession.update(occupied, count, instructor);
+            Map<String, Object> update = RoomSession.update(occupied, count, instructor, title, times[0], times[1]);
             room.getRef().runTransaction(new Transaction.Handler() {
                 @NonNull @Override public Transaction.Result doTransaction(@NonNull MutableData data) {
                     if (!nonEmptyRoom(data)) return Transaction.abort();
@@ -261,6 +295,32 @@ public class ClassroomsActivity extends AppCompatActivity {
                 }
             }, false);
         });
+    }
+
+    private boolean validateSessionTimes(Button start, Button end, int startMinute, int endMinute) {
+        if (startMinute < 0) {
+            start.setError(getString(R.string.classroom_start_required));
+            start.requestFocus();
+            return false;
+        }
+        if (!RoomSession.validTimeRange(startMinute, endMinute)) {
+            end.setError(getString(endMinute < 0 ? R.string.classroom_end_required : R.string.classroom_end_after_start));
+            end.requestFocus();
+            return false;
+        }
+        return true;
+    }
+
+    private void pickTime(int initialMinute, IntConsumer onSelected) {
+        int minute = initialMinute < 0 ? RoomSession.currentMinute() : initialMinute;
+        new TimePickerDialog(this, (picker, hour, minutes) -> onSelected.accept(hour * 60 + minutes),
+                minute / 60, minute % 60, android.text.format.DateFormat.is24HourFormat(this)).show();
+    }
+
+    private void updateTimeButton(Button button, int label, int minute) {
+        button.setError(null);
+        button.setText(minute < 0 ? getString(label)
+                : getString(R.string.classroom_time_button_format, getString(label), RoomSession.formatMinute(this, minute)));
     }
 
     private static boolean nonEmptyRoom(MutableData data) {

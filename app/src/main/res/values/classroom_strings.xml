@@ -27,6 +27,16 @@
     <string name="classroom_no_session">No active session</string>
     <string name="classroom_location_format">%1$s · Floor unknown</string>
     <string name="classroom_updated_format">Last updated · %1$s</string>
+    <string name="classroom_subject">Subject code or name</string>
+    <string name="classroom_start_time">Start time</string>
+    <string name="classroom_end_time">End time</string>
+    <string name="classroom_subject_required">Enter a subject code or name.</string>
+    <string name="classroom_start_required">Select a start time.</string>
+    <string name="classroom_end_required">Select an end time.</string>
+    <string name="classroom_end_after_start">End time must be later than start time.</string>
+    <string name="classroom_time_button_format">%1$s · %2$s</string>
+    <string name="classroom_subject_time_format">%1$s · %2$s–%3$s</string>
+    <string name="classroom_subject_or_time_missing">Subject or time not set.</string>
     <string-array name="classroom_filters">
         <item>@string/classroom_filter_all</item>
         <item>@string/classroom_occupied</item>

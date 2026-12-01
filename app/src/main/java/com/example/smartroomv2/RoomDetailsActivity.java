@@ -20,8 +20,6 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
-import java.text.DateFormat;
-import java.util.Date;
 
 public class RoomDetailsActivity extends AppCompatActivity {
     static final String EXTRA_ROOM_ID = "com.example.smartroomv2.room.ID";
@@ -136,6 +134,8 @@ public class RoomDetailsActivity extends AppCompatActivity {
 
     private void renderSession(RoomSession session, Integer capacity) {
         session.showBadge(findViewById(R.id.detailsRoomStatus));
+        findViewById(R.id.detailsCurrentClass).setVisibility(session.isOccupied() ? View.VISIBLE : View.GONE);
+        if (session.isOccupied()) setText(R.id.detailsSubject, session.subjectAndTime(this));
         String section = getIntent().getStringExtra(EXTRA_SECTION);
         TextView sectionView = findViewById(R.id.detailsClassSection);
         sectionView.setVisibility(session.isOccupied() && !TextUtils.isEmpty(section) ? View.VISIBLE : View.GONE);
@@ -157,9 +157,7 @@ public class RoomDetailsActivity extends AppCompatActivity {
         setText(R.id.detailsCapacityUnknown, capacity == null
                 ? getString(R.string.room_details_capacity_unknown)
                 : getString(R.string.classroom_capacity_format, capacity));
-        setText(R.id.detailsUpdated, session.updatedAt == null ? getString(R.string.room_details_updated_unknown)
-                : getString(R.string.classroom_updated_format,
-                        DateFormat.getDateTimeInstance().format(new Date(session.updatedAt))));
+        setText(R.id.detailsUpdated, session.lastUpdated(this));
     }
 
     private void setText(int viewId, String value) {
