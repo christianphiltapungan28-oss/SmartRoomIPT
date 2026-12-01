@@ -18,7 +18,7 @@ final class RoomSession {
     final Long updatedAt;
 
     private RoomSession(DataSnapshot session) {
-        status = field(session, "status");
+        status = OCCUPIED.equals(field(session, "status")) ? OCCUPIED : VACANT;
         headcount = session == null ? null : wholeNumber(session.child("headcount").getValue());
         professor = field(session, "professor");
         Object timestamp = session == null ? null : session.child("updatedAt").getValue();
@@ -29,7 +29,7 @@ final class RoomSession {
         return new RoomSession(room.child(PATH));
     }
 
-    static RoomSession unknown() {
+    static RoomSession vacant() {
         return new RoomSession(null);
     }
 
@@ -42,8 +42,7 @@ final class RoomSession {
     }
 
     void showBadge(TextView badge) {
-        badge.setText(isOccupied() ? R.string.classroom_occupied
-                : isVacant() ? R.string.classroom_vacant : R.string.room_details_status_unknown);
+        badge.setText(isOccupied() ? R.string.classroom_occupied : R.string.classroom_vacant);
         badge.setBackgroundTintList(ColorStateList.valueOf(badge.getContext().getColor(
                 isOccupied() ? R.color.classroom_occupied_background : R.color.classroom_neutral_background)));
         badge.setTextColor(badge.getContext().getColor(

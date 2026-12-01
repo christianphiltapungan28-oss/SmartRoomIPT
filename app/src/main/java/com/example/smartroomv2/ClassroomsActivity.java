@@ -70,7 +70,7 @@ public class ClassroomsActivity extends AppCompatActivity {
         Button filter = findViewById(R.id.classroomFilter);
         filter.setOnClickListener(view -> {
             String[] labels = getResources().getStringArray(R.array.classroom_filters);
-            String[] filters = {"", RoomSession.OCCUPIED, RoomSession.VACANT, "unknown"};
+            String[] filters = {"", RoomSession.OCCUPIED, RoomSession.VACANT};
             new AlertDialog.Builder(this).setTitle(R.string.classroom_filter_title)
                     .setItems(labels, (dialog, index) -> {
                         statusFilter = filters[index];
@@ -187,9 +187,7 @@ public class ClassroomsActivity extends AppCompatActivity {
     }
 
     private boolean matchesFilter(RoomSession session) {
-        if (statusFilter.isEmpty()) return true;
-        if ("unknown".equals(statusFilter)) return !session.isOccupied() && !session.isVacant();
-        return statusFilter.equals(session.status);
+        return statusFilter.isEmpty() || statusFilter.equals(session.status);
     }
 
     private void setupDirectoryNavigation() {

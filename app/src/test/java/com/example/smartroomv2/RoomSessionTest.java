@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import com.google.firebase.database.ServerValue;
 import java.util.Map;
 import org.junit.Test;
@@ -32,10 +33,10 @@ public class RoomSessionTest {
         assertEquals(ServerValue.TIMESTAMP, vacant.get("updatedAt"));
     }
 
-    @Test public void absentSessionDoesNotReportOccupancy() {
-        RoomSession session = RoomSession.unknown();
+    @Test public void absentSessionDefaultsToVacant() {
+        RoomSession session = RoomSession.vacant();
         assertFalse(session.isOccupied());
-        assertFalse(session.isVacant());
+        assertTrue(session.isVacant());
         assertNull(session.headcount);
         assertNull(session.updatedAt);
     }

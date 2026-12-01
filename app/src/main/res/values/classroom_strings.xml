@@ -31,6 +31,5 @@
         <item>@string/classroom_filter_all</item>
         <item>@string/classroom_occupied</item>
         <item>@string/classroom_vacant</item>
-        <item>@string/room_details_status_unknown</item>
     </string-array>
 </resources>

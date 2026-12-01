@@ -5,7 +5,6 @@
     <string name="room_details_unavailable">Room details unavailable</string>
     <string name="room_details_location">Building and floor unknown</string>
     <string name="room_details_landmark">Nearby landmark unavailable</string>
-    <string name="room_details_status_unknown">Status unknown</string>
     <string name="room_details_in_class">In class</string>
     <string name="room_details_available">Available</string>
     <string name="room_details_current_class">Current class</string>

@@ -121,7 +121,7 @@ public class RoomDetailsActivity extends AppCompatActivity {
         findViewById(R.id.roomDetailsContent).setVisibility(View.VISIBLE);
         setText(R.id.detailsRoomNumber, homeRoomNumber);
         setText(R.id.detailsLocation, getString(R.string.room_details_location));
-        renderSession(RoomSession.unknown(), null);
+        renderSession(RoomSession.vacant(), null);
     }
 
     private void renderRoom(DataSnapshot room) {

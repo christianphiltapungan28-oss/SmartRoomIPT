@@ -32,7 +32,7 @@
             android:id="@+id/classroomBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/room_details_status_unknown"
+            android:text="@string/classroom_vacant"
             android:textColor="@color/home_ink"
             android:textSize="13sp"
             android:background="@drawable/home_status"
