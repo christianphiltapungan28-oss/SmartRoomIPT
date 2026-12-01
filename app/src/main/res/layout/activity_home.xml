@@ -107,7 +107,7 @@
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="MH 202"
+                            android:text="ITLab 2"
                             android:textSize="30sp"
                             android:textColor="@color/white"
                             android:id="@+id/roomNumberText"

@@ -37,6 +37,17 @@
     <string name="classroom_time_button_format">%1$s · %2$s</string>
     <string name="classroom_subject_time_format">%1$s · %2$s–%3$s</string>
     <string name="classroom_subject_or_time_missing">Subject or time not set.</string>
+    <string name="classroom_start_class">Start Class</string>
+    <string name="classroom_edit_session">Edit Session</string>
+    <string name="classroom_end_session">End Session</string>
+    <string name="classroom_end_session_failed">Could not end the session. Try again.</string>
+    <string name="classroom_professor_name">Professor Name</string>
+    <string name="classroom_room_number">Room number</string>
+    <string name="classroom_building">Building</string>
+    <string name="classroom_filter_expanded">Expanded</string>
+    <string name="classroom_filter_collapsed">Collapsed</string>
+    <string name="classroom_save">Save Classroom</string>
+    <string name="classroom_unsave">Remove saved classroom</string>
     <string-array name="classroom_filters">
         <item>@string/classroom_filter_all</item>
         <item>@string/classroom_occupied</item>

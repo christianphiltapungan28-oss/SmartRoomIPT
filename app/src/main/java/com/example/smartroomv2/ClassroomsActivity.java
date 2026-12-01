@@ -3,13 +3,18 @@ package com.example.smartroomv2;
 import android.content.Intent;
 import android.app.TimePickerDialog;
 import android.os.Bundle;
+import android.content.SharedPreferences;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.transition.AutoTransition;
+import android.transition.TransitionManager;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.Gravity;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -31,11 +36,15 @@ import com.google.firebase.database.MutableData;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.Transaction;
 import com.google.firebase.database.ValueEventListener;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.function.IntConsumer;
 import static com.example.smartroomv2.RoomSession.field;
 
@@ -51,6 +60,8 @@ public class ClassroomsActivity extends AppCompatActivity {
     private TextView status;
     private boolean manage;
     private boolean loaded;
+    private SharedPreferences bookmarks;
+    private final Set<String> pendingSessions = new HashSet<>();
     private String professorName = "";
     private String statusFilter = "";
 
@@ -69,16 +80,9 @@ public class ClassroomsActivity extends AppCompatActivity {
         search = findViewById(R.id.classroomSearch);
         rows = findViewById(R.id.classroomRows);
         status = findViewById(R.id.classroomStatus);
-        Button filter = findViewById(R.id.classroomFilter);
-        filter.setOnClickListener(view -> {
-            String[] labels = getResources().getStringArray(R.array.classroom_filters);
-            String[] filters = {"", RoomSession.OCCUPIED, RoomSession.VACANT};
-            new AlertDialog.Builder(this).setTitle(R.string.classroom_filter_title)
-                    .setItems(labels, (dialog, index) -> {
-                        statusFilter = filters[index];
-                        filter.setText(labels[index]);
-                        if (loaded) render();
-                    }).show();
+        setupFilter();
+        rows.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (loaded && right - left != oldRight - oldLeft) render();
         });
         search.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -91,6 +95,11 @@ public class ClassroomsActivity extends AppCompatActivity {
         if (!getIntent().getBooleanExtra(EXTRA_MANAGE, false)) {
             setupDirectoryNavigation();
             loadRooms();
+            user.getIdToken(false).addOnSuccessListener(this, token -> {
+                if (!"Student".equals(AccountPanel.roleLabel(token.getClaims()))) return;
+                bookmarks = getSharedPreferences("classroom_bookmarks_" + user.getUid(), MODE_PRIVATE);
+                if (loaded) render();
+            });
             return;
         }
 
@@ -104,8 +113,7 @@ public class ClassroomsActivity extends AppCompatActivity {
                 return;
             }
             manage = true;
-            if ("professor".equals(task.getResult().getClaims().get("role"))
-                    && current.getDisplayName() != null) {
+            if (current.getDisplayName() != null) {
                 professorName = current.getDisplayName().trim();
             }
             loadRooms();
@@ -181,17 +189,88 @@ public class ClassroomsActivity extends AppCompatActivity {
                         : getString(R.string.classroom_headcount_capacity_format, session.headcount, capacity));
             }
             ((TextView) row.findViewById(R.id.classroomUpdated)).setText(session.lastUpdated(this));
-            row.setOnClickListener(view -> {
-                if (manage) editSession(room, session, capacity);
-                else startActivity(new Intent(this, RoomDetailsActivity.class)
-                        .putExtra(RoomDetailsActivity.EXTRA_ROOM_ID, room.getKey()));
-            });
+            if (manage) bindRoomActions(row, room, session, capacity);
+            else {
+                row.setOnClickListener(view -> startActivity(new Intent(this, RoomDetailsActivity.class)
+                        .putExtra(RoomDetailsActivity.EXTRA_ROOM_ID, room.getKey())));
+                if (bookmarks != null) bindBookmark(row.findViewById(R.id.saveClassroom), room.getKey());
+            }
             rows.addView(row);
         }
         boolean empty = rows.getChildCount() == 0;
         status.setVisibility(empty ? View.VISIBLE : View.GONE);
         if (empty) status.setText(query.isEmpty() && statusFilter.isEmpty()
                 ? "No classrooms yet." : "No matching classrooms.");
+    }
+
+    private void setupFilter() {
+        Button filter = findViewById(R.id.classroomFilter);
+        LinearLayout panel = findViewById(R.id.classroomFilterPanel);
+        View chevron = findViewById(R.id.classroomFilterChevron);
+        ViewGroup controls = findViewById(R.id.classroomControls);
+        filter.setOnClickListener(view -> setFilterExpanded(controls, panel, chevron,
+                panel.getVisibility() != View.VISIBLE));
+        String[] labels = getResources().getStringArray(R.array.classroom_filters);
+        String[] filters = {"", RoomSession.OCCUPIED, RoomSession.VACANT};
+        for (int index = 0; index < filters.length; index++) {
+            int selection = index;
+            panel.getChildAt(index).setOnClickListener(view -> {
+                statusFilter = filters[selection];
+                filter.setText(labels[selection]);
+                setFilterExpanded(controls, panel, chevron, false);
+                if (loaded) render();
+            });
+        }
+    }
+
+    private void setFilterExpanded(ViewGroup controls, View panel, View chevron, boolean expanded) {
+        TransitionManager.beginDelayedTransition(controls, new AutoTransition().setDuration(200));
+        panel.setVisibility(expanded ? View.VISIBLE : View.GONE);
+        chevron.animate().rotation(expanded ? 180 : 0).setDuration(200).start();
+        ViewCompat.setStateDescription(findViewById(R.id.classroomFilter),
+                getString(expanded ? R.string.classroom_filter_expanded : R.string.classroom_filter_collapsed));
+    }
+
+    private void bindBookmark(Button button, String key) {
+        button.setVisibility(View.VISIBLE);
+        button.setText(bookmarks.getBoolean(key, false) ? R.string.classroom_unsave : R.string.classroom_save);
+        button.setOnClickListener(view -> {
+            bookmarks.edit().putBoolean(key, !bookmarks.getBoolean(key, false)).apply();
+            button.setText(bookmarks.getBoolean(key, false) ? R.string.classroom_unsave : R.string.classroom_save);
+        });
+    }
+
+    private void bindRoomActions(View row, DataSnapshot room, RoomSession session, Integer capacity) {
+        LinearLayout actions = row.findViewById(R.id.classroomActions);
+        actions.setVisibility(View.VISIBLE);
+        int narrowWidth = Math.round(360 * getResources().getDisplayMetrics().density);
+        if (rows.getWidth() > 0 && rows.getWidth() < narrowWidth) {
+            ((ViewGroup) actions.getParent()).removeView(actions);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.gravity = Gravity.END;
+            ((LinearLayout) row).addView(actions, params);
+        }
+        boolean pending = pendingSessions.contains(room.getKey());
+        Button sessionAction = row.findViewById(R.id.classroomSessionAction);
+        sessionAction.setText(session.isOccupied() ? R.string.classroom_edit_session : R.string.classroom_start_class);
+        sessionAction.setEnabled(!pending);
+        sessionAction.setOnClickListener(view -> editSession(room, session, capacity));
+        View end = row.findViewById(R.id.classroomEndSession);
+        end.setVisibility(session.isOccupied() ? View.VISIBLE : View.GONE);
+        end.setEnabled(!pending);
+        end.setOnClickListener(view -> {
+            if (pendingSessions.add(room.getKey())) {
+                sessionAction.setEnabled(false);
+                end.setEnabled(false);
+                writeSession(room, RoomSession.update(false, 0, "", "", -1, -1), 0, success -> {
+                    if (!success) Toast.makeText(this, R.string.classroom_end_session_failed, Toast.LENGTH_LONG).show();
+                });
+            }
+        });
+        View edit = row.findViewById(R.id.classroomEditRoom);
+        edit.setEnabled(!pending);
+        edit.setOnClickListener(view -> editRoom(room));
     }
 
     private boolean matchesFilter(RoomSession session) {
@@ -213,8 +292,6 @@ public class ClassroomsActivity extends AppCompatActivity {
 
     private void editSession(DataSnapshot room, RoomSession session, Integer capacity) {
         View form = getLayoutInflater().inflate(R.layout.dialog_room_session, null);
-        RadioGroup choices = form.findViewById(R.id.sessionStatus);
-        View fields = form.findViewById(R.id.occupiedSessionFields);
         EditText headcount = form.findViewById(R.id.sessionHeadcount);
         EditText professor = form.findViewById(R.id.sessionProfessor);
         EditText subject = form.findViewById(R.id.sessionSubject);
@@ -243,58 +320,77 @@ public class ClassroomsActivity extends AppCompatActivity {
             professor.setText(session.professor);
             subject.setText(session.subject);
         }
-        if (professor.length() == 0) professor.setText(professorName);
-        choices.check(session.isVacant() ? R.id.sessionVacant : R.id.sessionOccupied);
-        fields.setVisibility(session.isVacant() ? View.GONE : View.VISIBLE);
-        choices.setOnCheckedChangeListener((group, id) ->
-                fields.setVisibility(id == R.id.sessionOccupied ? View.VISIBLE : View.GONE));
+        if (session.isVacant()) professor.setText(professorName);
 
-        AlertDialog dialog = new AlertDialog.Builder(this)
+        AlertDialog dialog = roomDialog()
                 .setTitle(getString(R.string.classroom_session_title, field(room, "number")))
                 .setView(form)
                 .setNegativeButton("Cancel", null)
-                .setNeutralButton(R.string.classroom_edit_room, (window, which) -> editRoom(room))
                 .setPositiveButton(R.string.classroom_save_session, null)
                 .show();
+        resizeForKeyboard(dialog);
         Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         save.setOnClickListener(view -> {
-            boolean occupied = choices.getCheckedRadioButtonId() == R.id.sessionOccupied;
             String title = subject.getText().toString().trim();
-            if (occupied && title.isEmpty()) {
+            if (title.isEmpty()) {
                 subject.setError(getString(R.string.classroom_subject_required));
                 subject.requestFocus();
                 return;
             }
-            if (occupied && !validateSessionTimes(start, end, times[0], times[1])) return;
+            if (!validateSessionTimes(start, end, times[0], times[1])) return;
             int count;
             try {
-                count = occupied ? RoomSession.parseHeadcount(headcount.getText().toString(), capacity) : 0;
+                count = RoomSession.parseHeadcount(headcount.getText().toString(), capacity);
             } catch (NumberFormatException error) {
                 headcount.setError(capacity == null ? getString(R.string.classroom_invalid_headcount)
                         : getString(R.string.classroom_headcount_limit, capacity));
                 return;
             }
             String instructor = professor.getText().toString().trim();
-            if (occupied && instructor.length() > 120) {
+            if (instructor.length() > 120) {
                 professor.setError(getString(R.string.classroom_invalid_professor));
                 return;
             }
+            if (!pendingSessions.add(room.getKey())) return;
             save.setEnabled(false);
-            Map<String, Object> update = RoomSession.update(occupied, count, instructor, title, times[0], times[1]);
-            room.getRef().runTransaction(new Transaction.Handler() {
+            Map<String, Object> update = RoomSession.update(true, count, instructor, title, times[0], times[1]);
+            writeSession(room, update, count, success ->
+                    finishSave(dialog, save, success, R.string.classroom_session_save_failed));
+        });
+    }
+
+    private void writeSession(DataSnapshot room, Map<String, Object> update, int count,
+                              java.util.function.Consumer<Boolean> completed) {
+        Object expected = room.child(RoomSession.PATH).getValue();
+        room.getRef().runTransaction(new Transaction.Handler() {
                 @NonNull @Override public Transaction.Result doTransaction(@NonNull MutableData data) {
                     if (!nonEmptyRoom(data)) return Transaction.abort();
+                    MutableData current = data.child(RoomSession.PATH);
+                    if (!Objects.equals(expected, current.getValue())) return Transaction.abort();
                     Integer latestCapacity = RoomSession.wholeNumber(data.child("capacity").getValue());
                     if (latestCapacity != null && count > latestCapacity) return Transaction.abort();
-                    data.child(RoomSession.PATH).setValue(update);
+                    current.setValue(update);
                     return Transaction.success(data);
                 }
 
                 @Override public void onComplete(DatabaseError error, boolean committed, DataSnapshot snapshot) {
-                    finishSave(dialog, save, error == null && committed, R.string.classroom_session_save_failed);
+                    pendingSessions.remove(room.getKey());
+                    if (isFinishing() || isDestroyed()) return;
+                    completed.accept(error == null && committed);
+                    if (loaded) render();
                 }
             }, false);
-        });
+    }
+
+    private MaterialAlertDialogBuilder roomDialog() {
+        return new MaterialAlertDialogBuilder(this)
+                .setBackground(androidx.appcompat.content.res.AppCompatResources.getDrawable(
+                        this, R.drawable.classroom_dialog_surface));
+    }
+
+    private void resizeForKeyboard(AlertDialog dialog) {
+        if (dialog.getWindow() != null) dialog.getWindow().setSoftInputMode(
+                WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
     }
 
     private boolean validateSessionTimes(Button start, Button end, int startMinute, int endMinute) {
@@ -337,7 +433,7 @@ public class ClassroomsActivity extends AppCompatActivity {
         building.setText(field(room, "building"));
         Integer existingCapacity = room == null ? null : RoomSession.wholeNumber(room.child("capacity").getValue());
         if (existingCapacity != null) capacity.setText(String.valueOf(existingCapacity));
-        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+        AlertDialog.Builder builder = roomDialog()
                 .setTitle(room == null ? "Add classroom" : "Edit classroom")
                 .setView(form)
                 .setNegativeButton("Cancel", null)
@@ -345,6 +441,7 @@ public class ClassroomsActivity extends AppCompatActivity {
         if (room != null) builder.setNeutralButton("Delete", (dialog, which) -> confirmDelete(room));
         AlertDialog dialog = builder.create();
         dialog.show();
+        resizeForKeyboard(dialog);
         Button save = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         save.setOnClickListener(view -> {
             String roomNumber = number.getText().toString().trim();
@@ -408,7 +505,7 @@ public class ClassroomsActivity extends AppCompatActivity {
     }
 
     private void confirmDelete(DataSnapshot room) {
-        new AlertDialog.Builder(this)
+        roomDialog()
                 .setTitle("Delete " + field(room, "number") + "?")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Delete", (dialog, which) ->

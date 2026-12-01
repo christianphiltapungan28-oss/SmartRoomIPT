@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:clipToPadding="false">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,102 +11,95 @@
         android:orientation="vertical"
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
-        android:paddingTop="8dp"
         android:paddingBottom="12dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/classroom_status"
             android:textColor="@color/home_ink"
             android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <RadioGroup
-            android:id="@+id/sessionStatus"
+            android:text="@string/classroom_subject"
+            android:layout_marginTop="10dp"
+            android:textStyle="bold"
+            android:labelFor="@id/sessionSubject" />
+        
+        <EditText
+            android:id="@+id/sessionSubject"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:minHeight="48dp"
+            android:inputType="textCapSentences"
+            android:maxLength="120"
+            android:paddingHorizontal="12dp"
+            android:background="@drawable/classroom_search_surface"
+            android:textColor="@color/home_ink" />
 
-            <RadioButton
-                android:id="@+id/sessionOccupied"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="44dp"
-                android:text="@string/classroom_occupied" />
-
-            <RadioButton
-                android:id="@+id/sessionVacant"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="44dp"
-                android:text="@string/classroom_vacant" />
-        </RadioGroup>
-
-        <LinearLayout
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sessionStart"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:id="@+id/occupiedSessionFields">
+            android:minHeight="48dp"
+            android:text="@string/classroom_start_time"
+            android:textAllCaps="false" />
 
-            <EditText
-                android:id="@+id/sessionSubject"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/classroom_subject"
-                android:inputType="textCapSentences"
-                android:textColor="@color/home_ink"
-                android:textColorHint="@color/home_muted"
-                android:maxLength="120" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sessionEnd"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/classroom_end_time"
+            android:textAllCaps="false" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/sessionStart"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="@string/classroom_start_time"
-                android:textAllCaps="false" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/home_ink"
+            android:textSize="14sp"
+            android:text="@string/classroom_headcount"
+            android:layout_marginTop="10dp"
+            android:textStyle="bold"
+            android:labelFor="@id/sessionHeadcount" />
+        
+        <EditText
+            android:id="@+id/sessionHeadcount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:inputType="numberSigned"
+            android:maxLength="11"
+            android:paddingHorizontal="12dp"
+            android:background="@drawable/classroom_search_surface"
+            android:textColor="@color/home_ink" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/sessionEnd"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="@string/classroom_end_time"
-                android:textAllCaps="false" />
+        <TextView
+            android:id="@+id/sessionCapacity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/home_muted"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
-            <EditText
-                android:id="@+id/sessionHeadcount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/classroom_headcount"
-                android:inputType="numberSigned"
-                android:textColor="@color/home_ink"
-                android:textColorHint="@color/home_muted"
-                android:maxLength="11" />
-
-            <TextView
-                android:id="@+id/sessionCapacity"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/home_muted"
-                android:textSize="14sp"
-                android:visibility="gone" />
-
-            <EditText
-                android:id="@+id/sessionProfessor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/classroom_professor"
-                android:inputType="textPersonName|textCapWords"
-                android:textColor="@color/home_ink"
-                android:textColorHint="@color/home_muted"
-                android:maxLength="120" />
-        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/home_ink"
+            android:textSize="14sp"
+            android:text="@string/classroom_professor_name"
+            android:layout_marginTop="10dp"
+            android:textStyle="bold"
+            android:labelFor="@id/sessionProfessor" />
+        
+        <EditText
+            android:id="@+id/sessionProfessor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLength="120"
+            android:paddingHorizontal="12dp"
+            android:background="@drawable/classroom_search_surface"
+            android:textColor="@color/home_ink" />
     </LinearLayout>
 </ScrollView>

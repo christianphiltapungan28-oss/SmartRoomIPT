@@ -1,93 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@drawable/classroom_card"
     android:foreground="?attr/selectableItemBackground"
     android:layout_marginBottom="12dp"
     android:padding="18dp"
-    android:minHeight="128dp"
-    android:focusable="true">
+    android:minHeight="128dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/classroomNumber"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:textColor="@color/white"
-            android:textSize="26sp"
             android:layout_weight="1"
-            android:textStyle="bold"
-            android:layout_marginEnd="8dp" />
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/classroomBadge"
+            <TextView
+                android:id="@+id/classroomNumber"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/classroomBuilding"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/classroomSubject"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:layout_marginTop="6dp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/classroomProfessor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/classroomHeadcount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/home_ink"
+                android:textSize="14sp"
+                android:layout_marginTop="9dp"
+                android:textStyle="bold"
+                android:background="@drawable/classroom_count_surface"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="7dp"
+                android:drawableStart="@drawable/ic_classroom_people"
+                android:drawablePadding="8dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/classroomUpdated"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/classroom_vacant"
-            android:textColor="@color/home_ink"
-            android:textSize="13sp"
-            android:background="@drawable/home_status"
-            android:textStyle="bold"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="6dp" />
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/classroomBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/home_ink"
+                android:textSize="13sp"
+                android:text="@string/classroom_vacant"
+                android:textStyle="bold"
+                android:background="@drawable/home_status"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp" />
+
+            <LinearLayout
+                android:id="@+id/classroomActions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/classroomSessionAction"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/classroom_start_class"
+                    android:textAllCaps="false"
+                    android:gravity="center"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/home_ink"
+                    app:backgroundTint="@color/home_surface"
+                    app:strokeColor="@color/home_outline" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/classroomEndSession"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/classroom_end_session"
+                    android:textAllCaps="false"
+                    android:gravity="center"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/home_ink"
+                    app:backgroundTint="@color/home_surface"
+                    app:strokeColor="@color/home_outline" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/classroomEditRoom"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/classroom_edit_room"
+                    android:textAllCaps="false"
+                    android:gravity="center"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/home_ink"
+                    app:backgroundTint="@color/home_surface"
+                    app:strokeColor="@color/home_outline" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/classroomBuilding"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/saveClassroom"
+        style="@style/Widget.Material3.Button.OutlinedButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textColor="@color/white"
-        android:textSize="14sp"
-        android:layout_marginTop="4dp" />
-
-    <TextView
-        android:id="@+id/classroomSubject"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:layout_marginTop="6dp"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/classroomProfessor"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/white"
-        android:textSize="14sp"
-        android:layout_marginTop="4dp"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/classroomHeadcount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/classroom_save"
+        android:textAllCaps="false"
+        android:layout_gravity="end"
         android:textColor="@color/home_ink"
-        android:textSize="14sp"
-        android:background="@drawable/classroom_count_surface"
-        android:layout_marginTop="9dp"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="7dp"
-        android:drawableStart="@drawable/ic_classroom_people"
-        android:drawablePadding="8dp"
-        android:textStyle="bold"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/classroomUpdated"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:textColor="@color/white"
-        android:textSize="12sp" />
+        android:visibility="gone"
+        app:backgroundTint="@color/home_surface"
+        app:strokeColor="@color/home_outline" />
 </LinearLayout>
