@@ -25,4 +25,13 @@
         android:hint="Building"
         android:inputType="textCapSentences"
         android:maxLength="120" />
+
+    <EditText
+        android:id="@+id/editClassroomCapacity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:hint="@string/classroom_capacity_hint"
+        android:inputType="numberSigned"
+        android:maxLength="11" />
 </LinearLayout>

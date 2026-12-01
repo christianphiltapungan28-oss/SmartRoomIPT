@@ -5,12 +5,30 @@
       ".indexOn": ["number"],
       "$roomId": {
         ".write": "auth != null && auth.token.approved === true && (auth.token.role === 'professor' || auth.token.role === 'staff')",
-        ".validate": "newData.hasChildren(['number'])",
+        ".validate": "newData.hasChildren(['number']) && (!newData.child('capacity').exists() || !newData.child('currentSession').exists() || newData.child('currentSession').child('headcount').val() <= newData.child('capacity').val())",
         "number": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 64"
         },
         "building": {
           ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "capacity": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483647 && newData.val() % 1 === 0"
+        },
+        "currentSession": {
+          ".validate": "newData.hasChildren(['status', 'headcount', 'professor', 'updatedAt']) && (newData.child('status').val() === 'occupied' || (newData.child('status').val() === 'vacant' && newData.child('headcount').val() === 0 && newData.child('professor').val() === ''))",
+          "status": {
+            ".validate": "newData.val() === 'occupied' || newData.val() === 'vacant'"
+          },
+          "headcount": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2147483647 && newData.val() % 1 === 0"
+          },
+          "professor": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+          }
         }
       }
     }

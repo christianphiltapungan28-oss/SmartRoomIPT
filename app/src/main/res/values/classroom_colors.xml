@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="classroom_occupied_background">#BAF3A5</color>
+    <color name="classroom_occupied_ink">#154512</color>
+    <color name="classroom_neutral_background">#E3E4EB</color>
+    <color name="classroom_neutral_ink">#343748</color>
+</resources>

@@ -6,65 +6,115 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/classroomsRoot"
-    android:background="@color/home_background">
+    android:background="@drawable/bg_login_gradient"
+    android:focusableInTouchMode="true">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/classroomsToolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="56dp"
-        app:title="Classrooms"
-        app:titleTextColor="@color/home_ink"
+        android:minHeight="68dp"
         app:navigationIcon="@drawable/ic_room_details_back"
-        app:navigationContentDescription="Back" />
+        app:navigationContentDescription="@string/settings_back"
+        app:titleTextColor="@color/home_ink">
+
+        <ImageView
+            android:id="@+id/classroomsLogo"
+            android:layout_width="156dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:scaleType="fitCenter"
+            android:src="@drawable/smartroom_logo"
+            android:contentDescription="SmartRoom" />
+    </androidx.appcompat.widget.Toolbar>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingHorizontal="20dp">
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="14dp">
 
-        <EditText
-            android:id="@+id/classroomSearch"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:hint="Search by room or building"
-            android:inputType="text"
-            android:imeOptions="actionDone" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/classroomSearch"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:hint="@string/classroom_search"
+                android:inputType="text"
+                android:textColor="@color/home_ink"
+                android:textColorHint="@color/home_muted"
+                android:layout_weight="1"
+                android:background="@drawable/classroom_search_surface"
+                android:drawableStart="@drawable/ic_classroom_search"
+                android:drawablePadding="8dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="10dp"
+                android:imeOptions="actionDone"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/classroomFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:layout_marginStart="10dp"
+                android:minWidth="100dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:text="@string/classroom_filter_all"
+                android:textAllCaps="false"
+                android:textColor="@color/home_ink"
+                android:textSize="13sp"
+                android:background="@drawable/classroom_search_surface"
+                app:backgroundTint="@null"
+                android:drawableEnd="@drawable/ic_classroom_expand"
+                android:drawablePadding="4dp" />
+        </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/addClassroom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="52dp"
-            android:text="Add classroom"
+            android:minHeight="48dp"
+            android:visibility="gone"
+            android:layout_marginTop="8dp"
+            android:text="@string/classroom_add"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            app:backgroundTint="@color/home_primary"
-            android:visibility="gone"
-            android:layout_marginTop="8dp" />
+            app:backgroundTint="@color/home_action" />
     </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true">
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="12dp">
 
             <TextView
                 android:id="@+id/classroomStatus"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Loading classrooms…"
+                android:text="@string/classroom_loading"
                 android:textColor="@color/home_muted"
-                android:textSize="16sp" />
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -73,4 +123,134 @@
                 android:id="@+id/classroomRows" />
         </LinearLayout>
     </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/classroomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/classroom_footer"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:orientation="vertical"
+                android:id="@+id/directoryClasses"
+                android:layout_weight="1"
+                android:paddingTop="4dp"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground"
+                android:focusable="true"
+                android:contentDescription="@string/nav_sessions">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_nav_classes"
+                    app:tint="@color/home_muted"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nav_sessions"
+                    android:textColor="@color/home_muted"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"
+                    android:textStyle="bold"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:orientation="vertical"
+                android:id="@+id/directorySchedule"
+                android:layout_weight="1"
+                android:paddingTop="4dp"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground"
+                android:focusable="true"
+                android:contentDescription="@string/nav_schedule">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_nav_schedule"
+                    app:tint="@color/home_muted"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nav_schedule"
+                    android:textColor="@color/home_muted"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"
+                    android:textStyle="bold"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="64dp"
+                android:orientation="vertical"
+                android:id="@+id/directoryCurrent"
+                android:layout_weight="1"
+                android:paddingTop="4dp"
+                android:gravity="center"
+                android:background="?attr/selectableItemBackground"
+                android:focusable="true"
+                android:contentDescription="@string/classroom_title">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_classroom_layers"
+                    app:tint="@color/home_primary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/classroom_title"
+                    android:textColor="@color/home_primary"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"
+                    android:textStyle="bold"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="3dp"
+                android:layout_weight="2" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="3dp"
+                android:layout_weight="1">
+
+                <View
+                    android:layout_width="36dp"
+                    android:layout_height="3dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@color/home_primary"
+                    android:importantForAccessibility="no" />
+            </FrameLayout>
+        </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="classroom_title">Classrooms</string>
+    <string name="classroom_search">Search room</string>
+    <string name="classroom_filter_all">All classrooms</string>
+    <string name="classroom_filter_title">Filter classrooms</string>
+    <string name="classroom_add">Add classroom</string>
+    <string name="classroom_loading">Loading classrooms…</string>
+    <string name="classroom_occupied">Occupied</string>
+    <string name="classroom_vacant">Vacant</string>
+    <string name="classroom_status">Room status</string>
+    <string name="classroom_headcount">Students present</string>
+    <string name="classroom_professor">Professor</string>
+    <string name="classroom_professor_format">Professor · %1$s</string>
+    <string name="classroom_headcount_format">%1$d students present</string>
+    <string name="classroom_headcount_capacity_format">%1$d of %2$d students present</string>
+    <string name="classroom_capacity_format">Capacity · %1$d</string>
+    <string name="classroom_capacity_hint">Room capacity (optional)</string>
+    <string name="classroom_session_title">Current session · %1$s</string>
+    <string name="classroom_edit_room">Edit room</string>
+    <string name="classroom_save_session">Save session</string>
+    <string name="classroom_invalid_headcount">Enter a nonnegative whole number.</string>
+    <string name="classroom_headcount_limit">Enter a whole number from 0 to %1$d.</string>
+    <string name="classroom_invalid_professor">Use up to 120 characters.</string>
+    <string name="classroom_session_save_failed">Could not save the session. Reopen the room and check its current capacity.</string>
+    <string name="classroom_room_save_failed">Could not save the classroom. Check the room capacity and try again.</string>
+    <string name="classroom_no_session">No active session</string>
+    <string name="classroom_location_format">%1$s · Floor unknown</string>
+    <string name="classroom_updated_format">Last updated · %1$s</string>
+    <string-array name="classroom_filters">
+        <item>@string/classroom_filter_all</item>
+        <item>@string/classroom_occupied</item>
+        <item>@string/classroom_vacant</item>
+        <item>@string/room_details_status_unknown</item>
+    </string-array>
+</resources>

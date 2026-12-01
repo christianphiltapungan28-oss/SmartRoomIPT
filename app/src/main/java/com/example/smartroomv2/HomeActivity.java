@@ -18,6 +18,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 public class HomeActivity extends AppCompatActivity {
+    static final String EXTRA_TAB = "com.example.smartroomv2.home.TAB";
     private static final int ACCOUNT_TAB = 3;
 
     private ScrollView homeScroll;
@@ -94,20 +95,27 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ClassroomsActivity.class)));
         findViewById(R.id.findRoomButton).setOnClickListener(view -> {
             TextView room = findViewById(R.id.roomNumberText);
-            TextView status = findViewById(R.id.roomStatusText);
             TextView section = findViewById(R.id.classSectionText);
-            TextView instructor = findViewById(R.id.professorText);
-            TextView occupancy = findViewById(R.id.attendanceText);
             Intent intent = new Intent(this, RoomDetailsActivity.class);
-            intent.putExtra(RoomDetailsActivity.EXTRA_ROOM_ID, room.getText().toString());
-            intent.putExtra(RoomDetailsActivity.EXTRA_STATUS, status.getText().toString());
+            intent.putExtra(RoomDetailsActivity.EXTRA_ROOM_NUMBER, room.getText().toString());
             intent.putExtra(RoomDetailsActivity.EXTRA_SECTION, section.getText().toString());
-            intent.putExtra(RoomDetailsActivity.EXTRA_INSTRUCTOR, instructor.getText().toString());
-            intent.putExtra(RoomDetailsActivity.EXTRA_OCCUPANCY, occupancy.getText().toString());
             startActivity(intent);
         });
-        int restoredTab = savedInstanceState == null ? 0 : savedInstanceState.getInt("selectedTab");
+        int restoredTab = savedInstanceState == null ? requestedTab(getIntent())
+                : savedInstanceState.getInt("selectedTab");
         showTab(restoredTab, false);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (tabs != null && intent.hasExtra(EXTRA_TAB)) showTab(requestedTab(intent), true);
+    }
+
+    private int requestedTab(Intent intent) {
+        int tab = intent.getIntExtra(EXTRA_TAB, 0);
+        return tab >= 0 && tab < tabs.length ? tab : 0;
     }
 
     @Override
