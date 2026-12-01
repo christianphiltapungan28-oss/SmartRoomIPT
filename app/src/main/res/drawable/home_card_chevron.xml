@@ -1,0 +1,5 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_home_chevron"
+        android:width="20dp" android:height="20dp" android:end="16dp"
+        android:gravity="end|center_vertical" />
+</layer-list>

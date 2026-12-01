@@ -200,7 +200,11 @@
                         android:textColor="@color/home_primary"
                         android:layout_weight="1"
                         app:backgroundTint="@color/home_surface"
-                        app:strokeColor="@color/home_outline" />
+                        app:strokeColor="@color/home_outline"
+                        app:icon="@drawable/ic_home_attendance" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
+                        app:iconGravity="textStart"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp" />
 
                     <Space
                         android:layout_width="10dp"
@@ -217,7 +221,11 @@
                         android:textColor="@color/home_primary"
                         android:layout_weight="1"
                         app:backgroundTint="@color/home_surface"
-                        app:strokeColor="@color/home_outline" />
+                        app:strokeColor="@color/home_outline"
+                        app:icon="@drawable/ic_home_school" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
+                        app:iconGravity="textStart"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -264,7 +272,10 @@
                     android:paddingStart="16dp"
                     android:gravity="start|center_vertical"
                     app:backgroundTint="@color/home_surface"
-                    app:strokeColor="@color/home_outline" />
+                    app:strokeColor="@color/home_outline"
+                    app:icon="@drawable/figma_home_door" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
+                    android:paddingEnd="44dp"
+                    android:foreground="@drawable/home_card_chevron" />
 
                 <Button
                     android:id="@+id/classAdv101Button"
@@ -279,7 +290,10 @@
                     android:paddingStart="16dp"
                     android:gravity="start|center_vertical"
                     app:backgroundTint="@color/home_surface"
-                    app:strokeColor="@color/home_outline" />
+                    app:strokeColor="@color/home_outline"
+                    app:icon="@drawable/figma_home_door" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
+                    android:paddingEnd="44dp"
+                    android:foreground="@drawable/home_card_chevron" />
             </LinearLayout>
 
             <LinearLayout
