@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="schedule_ink">@color/home_ink</color>
+    <color name="schedule_soft">@color/home_soft</color>
+    <color name="schedule_top">@color/home_background</color>
+    <color name="schedule_base">@color/home_background</color>
+    <color name="schedule_icon">@color/home_primary</color>
+    <color name="schedule_chip_ink">@color/home_ink</color>
+</resources>

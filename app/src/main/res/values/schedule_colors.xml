@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="schedule_ink">#0B0F3A</color>
+    <color name="schedule_soft">#D8E8FB</color>
+    <color name="schedule_top">#FFFFFF</color>
+    <color name="schedule_base">#D3E8FC</color>
+    <color name="schedule_icon">#1E67F3</color>
+    <color name="schedule_chip_ink">#3F444F</color>
+</resources>

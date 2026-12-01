@@ -1,6 +1,7 @@
 package com.example.smartroomv2;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -19,11 +20,14 @@ import com.google.firebase.auth.FirebaseUser;
 
 public class HomeActivity extends AppCompatActivity {
     static final String EXTRA_TAB = "com.example.smartroomv2.home.TAB";
+    private static final int SESSIONS_TAB = 1;
+    private static final int SCHEDULE_TAB = 2;
     private static final int ACCOUNT_TAB = 3;
 
     private ScrollView homeScroll;
     private View homeContent;
-    private LinearLayout tabContent;
+    private LinearLayout sessionsContent;
+    private SchedulePanel schedulePanel;
     private View[] tabs;
     private View indicator;
     private int selectedTab;
@@ -55,7 +59,11 @@ public class HomeActivity extends AppCompatActivity {
         ViewCompat.requestApplyInsets(root);
         homeScroll = findViewById(R.id.homeScroll);
         homeContent = findViewById(R.id.homeContent);
-        tabContent = findViewById(R.id.tabContent);
+        sessionsContent = findViewById(R.id.sessionsContent);
+        addSessionCard("ADV 101", "Room 202", R.string.session_ongoing, true);
+        addSessionCard("PROG 102", "Room 305", R.string.session_upcoming, false);
+        addSessionCard("NET 103", "Room 401", R.string.session_completed, false);
+        schedulePanel = new SchedulePanel(this, savedInstanceState);
         accountContent = findViewById(R.id.accountRoot);
         accountPanel = new AccountPanel(this);
         headerAction = findViewById(R.id.notificationsButton);
@@ -131,6 +139,7 @@ public class HomeActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.greetingText)).setText(name.isEmpty() ? "Welcome!" : "Hello, " + name + "!");
         ((TextView) findViewById(R.id.profileButton)).setText(AccountPanel.initials(name, user.getEmail()));
         accountPanel.refreshProfile(user);
+        if (selectedTab == SCHEDULE_TAB) schedulePanel.refreshDate();
         if (selectedTab == ACCOUNT_TAB) accountPanel.refreshRole();
     }
 
@@ -138,6 +147,7 @@ public class HomeActivity extends AppCompatActivity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt("selectedTab", selectedTab);
+        if (schedulePanel != null) schedulePanel.saveState(outState);
     }
 
     private void showTab(int index, boolean animate) {
@@ -151,29 +161,15 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         homeContent.setVisibility(index == 0 ? View.VISIBLE : View.GONE);
-        tabContent.setVisibility(index == 1 || index == 2 ? View.VISIBLE : View.GONE);
+        boolean sessions = index == SESSIONS_TAB;
+        sessionsContent.setVisibility(sessions ? View.VISIBLE : View.GONE);
+        applyClassTheme(sessions || index == SCHEDULE_TAB);
+        schedulePanel.setVisible(index == SCHEDULE_TAB);
         homeScroll.setVisibility(account ? View.GONE : View.VISIBLE);
         accountContent.setVisibility(account ? View.VISIBLE : View.GONE);
         if (openingAccount && animate) accountPanel.refreshRole();
-        tabContent.removeAllViews();
         if (animate) {
             homeScroll.scrollTo(0, 0);
-        }
-        switch (index) {
-            case 1:
-                addText("Classroom Sessions", 22);
-                addText("ADV 101 · Ongoing · Room 202", 16);
-                addText("PROG 102 · Upcoming · Room 305", 16);
-                addText("NET 103 · Completed · Room 401", 16);
-                break;
-            case 2:
-                addText("Class Schedule", 22);
-                addText("ADV 101 · MWF · 8:00–9:30 AM · Room 202", 16);
-                addText("PROG 102 · TTh · 10:00–11:30 AM · Room 305", 16);
-                addText("NET 103 · MWF · 1:00–2:30 PM · Room 401", 16);
-                break;
-            default:
-                break;
         }
         positionIndicator(animate);
     }
@@ -196,12 +192,34 @@ public class HomeActivity extends AppCompatActivity {
         }
     }
 
-    private void addText(String text, int size) {
-        TextView item = new TextView(this);
-        item.setText(text);
-        item.setTextSize(size);
-        item.setTextColor(getColor(R.color.home_ink));
-        tabContent.addView(item);
+    private void applyClassTheme(boolean classTheme) {
+        findViewById(R.id.main).setBackgroundResource(
+                classTheme ? R.drawable.schedule_background : R.color.home_background);
+        findViewById(R.id.homeHeader).setBackgroundColor(
+                classTheme ? Color.TRANSPARENT : getColor(R.color.home_background));
+        View scrollContent = findViewById(R.id.homeScrollContent);
+        scrollContent.setPaddingRelative(
+                classTheme ? 0 : getResources().getDimensionPixelSize(R.dimen.home_content_padding),
+                classTheme ? 0 : getResources().getDimensionPixelSize(R.dimen.home_content_top_padding),
+                classTheme ? 0 : getResources().getDimensionPixelSize(R.dimen.home_content_padding),
+                classTheme ? 0 : getResources().getDimensionPixelSize(R.dimen.home_content_padding));
+    }
+
+    private void addSessionCard(String name, String room, int status, boolean ongoing) {
+        View card = getLayoutInflater().inflate(R.layout.item_schedule_class, sessionsContent, false);
+        TextView statusPill = card.findViewById(R.id.scheduleTime);
+        statusPill.setText(status);
+        statusPill.setMinWidth(0);
+        statusPill.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                ongoing ? R.drawable.session_active_dot : R.drawable.schedule_clock, 0, 0, 0);
+        if (ongoing) {
+            statusPill.setBackgroundResource(R.drawable.home_status);
+            statusPill.setTextColor(getColor(R.color.home_status_ink));
+        }
+        ((TextView) card.findViewById(R.id.scheduleClassName)).setText(name);
+        ((TextView) card.findViewById(R.id.scheduleRoom)).setText(room);
+        card.findViewById(R.id.scheduleInstructor).setVisibility(View.GONE);
+        sessionsContent.addView(card);
     }
 
     private void openSignIn() {

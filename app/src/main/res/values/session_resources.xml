@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="home_content_padding">20dp</dimen>
+    <dimen name="home_content_top_padding">22dp</dimen>
+    <string name="sessions_title">Classes Now</string>
+    <string name="session_ongoing">Ongoing</string>
+    <string name="session_upcoming">Upcoming</string>
+    <string name="session_completed">Completed</string>
+</resources>

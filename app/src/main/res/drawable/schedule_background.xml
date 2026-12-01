@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="270" android:startColor="@color/schedule_top"
+        android:centerColor="@color/schedule_base" android:centerY="0.29"
+        android:endColor="@color/schedule_base" />
+</shape>

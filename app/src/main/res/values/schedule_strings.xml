@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="schedule_title">Class Schedule</string>
+    <string name="schedule_date">Date</string>
+    <string name="schedule_section">Section</string>
+    <string name="schedule_section_value">BSIT-2E</string>
+    <string name="schedule_mwf">MWF</string>
+    <string name="schedule_tth">TTH</string>
+    <string name="schedule_attendance">Attendance</string>
+</resources>
