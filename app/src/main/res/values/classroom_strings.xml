@@ -46,8 +46,6 @@
     <string name="classroom_building">Building</string>
     <string name="classroom_filter_expanded">Expanded</string>
     <string name="classroom_filter_collapsed">Collapsed</string>
-    <string name="classroom_save">Save Classroom</string>
-    <string name="classroom_unsave">Remove saved classroom</string>
     <string-array name="classroom_filters">
         <item>@string/classroom_filter_all</item>
         <item>@string/classroom_occupied</item>

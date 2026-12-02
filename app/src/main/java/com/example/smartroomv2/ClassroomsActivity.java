@@ -3,7 +3,6 @@ package com.example.smartroomv2;
 import android.content.Intent;
 import android.app.TimePickerDialog;
 import android.os.Bundle;
-import android.content.SharedPreferences;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.transition.AutoTransition;
@@ -60,7 +59,6 @@ public class ClassroomsActivity extends AppCompatActivity {
     private TextView status;
     private boolean manage;
     private boolean loaded;
-    private SharedPreferences bookmarks;
     private final Set<String> pendingSessions = new HashSet<>();
     private String professorName = "";
     private String statusFilter = "";
@@ -95,11 +93,6 @@ public class ClassroomsActivity extends AppCompatActivity {
         if (!getIntent().getBooleanExtra(EXTRA_MANAGE, false)) {
             setupDirectoryNavigation();
             loadRooms();
-            user.getIdToken(false).addOnSuccessListener(this, token -> {
-                if (!"Student".equals(AccountPanel.roleLabel(token.getClaims()))) return;
-                bookmarks = getSharedPreferences("classroom_bookmarks_" + user.getUid(), MODE_PRIVATE);
-                if (loaded) render();
-            });
             return;
         }
 
@@ -193,7 +186,6 @@ public class ClassroomsActivity extends AppCompatActivity {
             else {
                 row.setOnClickListener(view -> startActivity(new Intent(this, RoomDetailsActivity.class)
                         .putExtra(RoomDetailsActivity.EXTRA_ROOM_ID, room.getKey())));
-                if (bookmarks != null) bindBookmark(row.findViewById(R.id.saveClassroom), room.getKey());
             }
             rows.addView(row);
         }
@@ -229,15 +221,6 @@ public class ClassroomsActivity extends AppCompatActivity {
         chevron.animate().rotation(expanded ? 180 : 0).setDuration(200).start();
         ViewCompat.setStateDescription(findViewById(R.id.classroomFilter),
                 getString(expanded ? R.string.classroom_filter_expanded : R.string.classroom_filter_collapsed));
-    }
-
-    private void bindBookmark(Button button, String key) {
-        button.setVisibility(View.VISIBLE);
-        button.setText(bookmarks.getBoolean(key, false) ? R.string.classroom_unsave : R.string.classroom_save);
-        button.setOnClickListener(view -> {
-            bookmarks.edit().putBoolean(key, !bookmarks.getBoolean(key, false)).apply();
-            button.setText(bookmarks.getBoolean(key, false) ? R.string.classroom_unsave : R.string.classroom_save);
-        });
     }
 
     private void bindRoomActions(View row, DataSnapshot room, RoomSession session, Integer capacity) {
