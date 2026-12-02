@@ -2,11 +2,14 @@ package com.example.smartroomv2;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -81,11 +84,7 @@ public class HomeActivity extends AppCompatActivity {
             if (selectedTab == ACCOUNT_TAB) {
                 startActivity(new Intent(this, SettingsActivity.class));
             } else {
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.notifications_title)
-                        .setMessage(R.string.notifications_empty)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show();
+                showNotificationBubble(view);
             }
         });
 
@@ -220,6 +219,27 @@ public class HomeActivity extends AppCompatActivity {
         ((TextView) card.findViewById(R.id.scheduleRoom)).setText(room);
         card.findViewById(R.id.scheduleInstructor).setVisibility(View.GONE);
         sessionsContent.addView(card);
+    }
+
+    private void showNotificationBubble(View anchor) {
+        View popupView = getLayoutInflater().inflate(R.layout.popup_notifications_bubble, null);
+        PopupWindow popupWindow = new PopupWindow(
+                popupView,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                true
+        );
+        popupWindow.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+        popupWindow.setOutsideTouchable(true);
+        popupWindow.setElevation(24f);
+
+        View close = popupView.findViewById(R.id.bubbleCloseButton);
+        if (close != null) {
+            close.setOnClickListener(v -> popupWindow.dismiss());
+        }
+
+        int xOffset = -Math.round(270 * getResources().getDisplayMetrics().density);
+        popupWindow.showAsDropDown(anchor, xOffset, 12);
     }
 
     private void openSignIn() {

@@ -13,4 +13,7 @@
     <color name="home_action">#1956C7</color>
     <color name="home_error">#A5261F</color>
     <color name="auth_background_end">#D3E8FC</color>
+    <color name="auth_header_start">#2C76F0</color>
+    <color name="auth_header_end">#5396F8</color>
+    <color name="auth_header_outline">#8CE0FD</color>
 </resources>
