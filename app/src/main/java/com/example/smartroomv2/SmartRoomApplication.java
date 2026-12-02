@@ -5,6 +5,8 @@ import android.content.Context;
 import android.content.res.Configuration;
 import androidx.appcompat.app.AppCompatDelegate;
 
+import com.google.firebase.database.FirebaseDatabase;
+
 public class SmartRoomApplication extends Application {
     private static final String PREFERENCES = "appearance";
     private static final String NIGHT_MODE = "night_mode";
@@ -13,6 +15,10 @@ public class SmartRoomApplication extends Application {
     public void onCreate() {
         super.onCreate();
         AppCompatDelegate.setDefaultNightMode(savedNightMode(this));
+        try {
+            FirebaseDatabase.getInstance().setPersistenceEnabled(true);
+        } catch (Exception ignored) {
+        }
     }
 
     static int savedNightMode(Context context) {
