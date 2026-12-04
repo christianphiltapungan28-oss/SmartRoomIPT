@@ -16,4 +16,5 @@
     <color name="auth_header_start">#2C76F0</color>
     <color name="auth_header_end">#5396F8</color>
     <color name="auth_header_outline">#8CE0FD</color>
+    <color name="notification_badge">#B3261E</color>
 </resources>

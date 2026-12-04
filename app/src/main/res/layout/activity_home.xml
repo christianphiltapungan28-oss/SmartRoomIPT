@@ -31,15 +31,32 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
 
-        <ImageButton
-            android:id="@+id/notificationsButton"
+        <FrameLayout
             android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/notifications_title"
-            android:scaleType="center"
-            android:src="@drawable/ic_notifications"
-            app:tint="@color/home_primary" />
+            android:layout_height="48dp">
+
+            <ImageButton
+                android:id="@+id/notificationsButton"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/notifications_title"
+                android:scaleType="center"
+                android:src="@drawable/ic_notifications"
+                app:tint="@color/home_primary" />
+
+            <TextView
+                android:id="@+id/notificationBadge"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_notification_badge"
+                android:gravity="center"
+                android:textColor="@color/white"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
     </LinearLayout>
 
     <ScrollView
@@ -61,91 +78,91 @@
             android:paddingBottom="@dimen/home_content_padding">
 
             <LinearLayout
+                android:id="@+id/homeContent"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:id="@+id/homeContent">
+                android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/greetingText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Welcome!"
-                    android:textSize="28sp"
                     android:textColor="@color/home_ink"
-                    android:textStyle="bold"
-                    android:id="@+id/greetingText" />
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
                     android:text="Your classroom at a glance"
-                    android:textSize="15sp"
                     android:textColor="@color/home_muted"
-                    android:layout_marginTop="4dp" />
+                    android:textSize="15sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
                     android:layout_marginTop="20dp"
-                    android:padding="20dp"
-                    android:background="@drawable/home_room_card">
+                    android:background="@drawable/home_room_card"
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Current classroom"
-                        android:textSize="13sp"
                         android:textColor="@color/home_room_text"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
+                        android:layout_marginTop="4dp"
                         android:gravity="center_vertical"
-                        android:layout_marginTop="4dp">
+                        android:orientation="horizontal">
 
                         <TextView
+                            android:id="@+id/roomNumberText"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="ITLab 2"
-                            android:textSize="30sp"
-                            android:textColor="@color/white"
-                            android:id="@+id/roomNumberText"
                             android:layout_weight="1"
+                            android:text="ITLab 2"
+                            android:textColor="@color/white"
+                            android:textSize="30sp"
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/roomStatusText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="In class"
-                            android:textSize="13sp"
-                            android:textColor="@color/home_status_ink"
-                            android:id="@+id/roomStatusText"
                             android:background="@drawable/home_status"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="6dp"
+                            android:text="In class"
+                            android:textColor="@color/home_status_ink"
+                            android:textSize="13sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
                     <TextView
+                        android:id="@+id/classSectionText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
                         android:text="@string/figma_home_class_section"
-                        android:textSize="17sp"
                         android:textColor="@color/white"
-                        android:id="@+id/classSectionText"
-                        android:layout_marginTop="8dp" />
+                        android:textSize="17sp" />
 
                     <TextView
+                        android:id="@+id/professorText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:text="Prof. Maubert Fred Y."
-                        android:textSize="14sp"
                         android:textColor="@color/home_room_text"
-                        android:id="@+id/professorText"
-                        android:layout_marginTop="2dp" />
+                        android:textSize="14sp" />
 
                     <View
                         android:layout_width="match_parent"
@@ -154,59 +171,62 @@
                         android:background="@color/white" />
 
                     <TextView
+                        android:id="@+id/attendanceText"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
                         android:text="28 of 42 students present"
-                        android:textSize="14sp"
                         android:textColor="@color/white"
-                        android:id="@+id/attendanceText"
-                        android:layout_marginTop="12dp" />
+                        android:textSize="14sp" />
 
                     <Button
                         android:id="@+id/findRoomButton"
                         style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
                         android:minHeight="48dp"
                         android:text="View room details"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
-                        android:layout_marginTop="10dp"
                         app:strokeColor="@color/home_room_text" />
                 </LinearLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
                     android:text="Quick access"
-                    android:textSize="20sp"
                     android:textColor="@color/home_ink"
-                    android:textStyle="bold"
-                    android:layout_marginTop="22dp" />
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:layout_marginTop="5dp"
                     android:gravity="center_vertical"
-                    android:layout_marginTop="5dp">
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/attendanceButton"
                         style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:minHeight="48dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
                         android:text="Attendance"
                         android:textAllCaps="false"
                         android:textColor="@color/home_primary"
-                        android:layout_weight="1"
                         app:backgroundTint="@color/home_surface"
-                        app:strokeColor="@color/home_outline"
-                        app:icon="@drawable/ic_home_attendance" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
+                        app:icon="@drawable/ic_home_attendance"
                         app:iconGravity="textStart"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp" />
+                        app:iconPadding="8dp"
+                        app:iconSize="24dp"
+                        app:iconTint="@color/home_primary"
+                        app:strokeColor="@color/home_outline" />
 
                     <Space
                         android:layout_width="10dp"
@@ -217,32 +237,35 @@
                         style="?attr/materialButtonOutlinedStyle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:minHeight="48dp"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
                         android:text="Classrooms"
                         android:textAllCaps="false"
                         android:textColor="@color/home_primary"
-                        android:layout_weight="1"
                         app:backgroundTint="@color/home_surface"
-                        app:strokeColor="@color/home_outline"
-                        app:icon="@drawable/ic_home_school" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
+                        app:icon="@drawable/ic_home_school"
                         app:iconGravity="textStart"
-                        android:paddingStart="8dp"
-                        android:paddingEnd="8dp" />
+                        app:iconPadding="8dp"
+                        app:iconSize="24dp"
+                        app:iconTint="@color/home_primary"
+                        app:strokeColor="@color/home_outline" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:layout_marginTop="15dp"
                     android:gravity="center_vertical"
-                    android:layout_marginTop="15dp">
+                    android:orientation="horizontal">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Next class"
-                        android:textSize="20sp"
                         android:textColor="@color/home_ink"
+                        android:textSize="20sp"
                         android:textStyle="bold" />
 
                     <Space
@@ -266,36 +289,42 @@
                     style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:foreground="@drawable/home_card_chevron"
+                    android:gravity="start|center_vertical"
                     android:minHeight="64dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="44dp"
                     android:text="@string/figma_home_ms_102"
                     android:textAllCaps="false"
                     android:textColor="@color/home_ink"
-                    android:layout_marginTop="6dp"
-                    android:paddingStart="16dp"
-                    android:gravity="start|center_vertical"
                     app:backgroundTint="@color/home_surface"
-                    app:strokeColor="@color/home_outline"
-                    app:icon="@drawable/figma_home_door" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
-                    android:paddingEnd="44dp"
-                    android:foreground="@drawable/home_card_chevron" />
+                    app:icon="@drawable/figma_home_door"
+                    app:iconPadding="8dp"
+                    app:iconSize="24dp"
+                    app:iconTint="@color/home_primary"
+                    app:strokeColor="@color/home_outline" />
 
                 <Button
                     android:id="@+id/classAdv101Button"
                     style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:foreground="@drawable/home_card_chevron"
+                    android:gravity="start|center_vertical"
                     android:minHeight="64dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="44dp"
                     android:text="@string/figma_home_adv_101"
                     android:textAllCaps="false"
                     android:textColor="@color/home_ink"
-                    android:layout_marginTop="6dp"
-                    android:paddingStart="16dp"
-                    android:gravity="start|center_vertical"
                     app:backgroundTint="@color/home_surface"
-                    app:strokeColor="@color/home_outline"
-                    app:icon="@drawable/figma_home_door" app:iconSize="24dp" app:iconPadding="8dp" app:iconTint="@color/home_primary"
-                    android:paddingEnd="44dp"
-                    android:foreground="@drawable/home_card_chevron" />
+                    app:icon="@drawable/figma_home_door"
+                    app:iconPadding="8dp"
+                    app:iconSize="24dp"
+                    app:iconTint="@color/home_primary"
+                    app:strokeColor="@color/home_outline" />
             </LinearLayout>
 
             <LinearLayout

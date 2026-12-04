@@ -40,6 +40,65 @@
           }
         }
       }
+    },
+    "announcements": {
+      ".read": "auth != null",
+      "$announcementId": {
+        ".write": "auth != null && auth.token.approved === true && (auth.token.role === 'professor' || auth.token.role === 'staff')",
+        ".validate": "newData.hasChildren(['title', 'message', 'publishedAt', 'active'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        },
+        "message": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+        },
+        "publishedAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+        },
+        "active": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "savedClassrooms": {
+          "$roomId": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.val() === true"
+          }
+        },
+        "schedule": {
+          "$scheduleId": {
+            ".write": "auth != null && auth.uid === $uid",
+            ".validate": "newData.hasChildren(['subject', 'room', 'startTime', 'days'])",
+            "subject": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "room": {
+              ".validate": "newData.isString() && newData.val().length <= 120"
+            },
+            "startTime": {
+              ".validate": "newData.isString() && newData.val().matches(/^([01][0-9]|2[0-3]):[0-5][0-9]$/)"
+            },
+            "days": {
+              "$dayIndex": {
+                ".validate": "newData.val() === 'SUN' || newData.val() === 'MON' || newData.val() === 'TUE' || newData.val() === 'WED' || newData.val() === 'THU' || newData.val() === 'FRI' || newData.val() === 'SAT'"
+              }
+            },
+            "active": {
+              ".validate": "newData.isBoolean()"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+            }
+          }
+        }
+      }
     }
   }
 }

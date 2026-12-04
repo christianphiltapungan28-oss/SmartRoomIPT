@@ -7,6 +7,10 @@ import android.widget.PopupMenu;
 import android.widget.TextView;
 import java.text.DateFormat;
 import java.util.Date;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Set;
 
 final class SchedulePanel {
     private static final String DAY_STATE = "scheduleTuesdayThursday";
@@ -30,6 +34,7 @@ final class SchedulePanel {
     private final TextView mwf;
     private final TextView tth;
     private final LinearLayout cards;
+    private final List<RemoteClass> remoteClasses = new ArrayList<>();
     private boolean tuesdayThursday;
 
     SchedulePanel(HomeActivity activity, Bundle state) {
@@ -63,22 +68,96 @@ final class SchedulePanel {
         outState.putBoolean(DAY_STATE, tuesdayThursday);
     }
 
+    void setRemoteClasses(List<RemoteClass> entries) {
+        remoteClasses.clear();
+        remoteClasses.addAll(entries);
+        showClasses(tuesdayThursday);
+    }
+
+    void focusEntry(String id) {
+        if (id == null || id.isEmpty()) return;
+        for (RemoteClass entry : remoteClasses) {
+            if (!entry.id.equals(id)) continue;
+            boolean tthEntry = entry.days.contains(Calendar.TUESDAY)
+                    || entry.days.contains(Calendar.THURSDAY);
+            showClasses(tthEntry);
+            for (int index = 0; index < cards.getChildCount(); index++) {
+                View card = cards.getChildAt(index);
+                if (id.equals(card.getTag())) {
+                    card.setSelected(true);
+                    card.setBackgroundResource(R.drawable.bg_notification_item);
+                    card.requestFocus();
+                    break;
+                }
+            }
+            return;
+        }
+    }
+
     private void showClasses(boolean tuesdayThursday) {
         this.tuesdayThursday = tuesdayThursday;
         mwf.setSelected(!tuesdayThursday);
         tth.setSelected(tuesdayThursday);
         cards.removeAllViews();
+        if (!remoteClasses.isEmpty()) {
+            List<RemoteClass> displayed = new ArrayList<>();
+            for (RemoteClass entry : remoteClasses) {
+                boolean matches = false;
+                for (Integer day : entry.days) {
+                    if (tuesdayThursday
+                            ? day == Calendar.TUESDAY || day == Calendar.THURSDAY
+                            : day == Calendar.MONDAY || day == Calendar.WEDNESDAY || day == Calendar.FRIDAY) {
+                        matches = true;
+                        break;
+                    }
+                }
+                if (matches) displayed.add(entry);
+            }
+            displayed.sort((first, second) -> Integer.compare(first.startMinute, second.startMinute));
+            for (RemoteClass entry : displayed) {
+                addCard(RoomSession.formatMinute(activity, entry.startMinute), entry.subject,
+                        entry.room, entry.id);
+            }
+            if (displayed.isEmpty()) {
+                TextView empty = new TextView(activity);
+                empty.setText(R.string.schedule_no_classes_for_day);
+                empty.setTextColor(activity.getColor(R.color.home_muted));
+                empty.setTextSize(15);
+                empty.setPadding(0, 20, 0, 20);
+                cards.addView(empty);
+            }
+            return;
+        }
         for (ClassEntry entry : tuesdayThursday ? TTH_CLASSES : MWF_CLASSES) {
+            addCard(entry.time, entry.name, entry.room, null);
+        }
+    }
+
+    private void addCard(String time, String name, String room, String id) {
             View card = activity.getLayoutInflater().inflate(R.layout.item_schedule_class, cards, false);
-            ((TextView) card.findViewById(R.id.scheduleTime)).setText(entry.time);
-            ((TextView) card.findViewById(R.id.scheduleClassName)).setText(entry.name);
-            ((TextView) card.findViewById(R.id.scheduleRoom)).setText(entry.room);
+            card.setTag(id);
+            ((TextView) card.findViewById(R.id.scheduleTime)).setText(time);
+            ((TextView) card.findViewById(R.id.scheduleClassName)).setText(name);
+            ((TextView) card.findViewById(R.id.scheduleRoom)).setText(room);
             TextView instructor = card.findViewById(R.id.scheduleInstructor);
-            instructor.setText(entry.instructor);
-            instructor.setVisibility(entry.instructor == null ? View.GONE : View.VISIBLE);
-            card.findViewById(R.id.scheduleAttendance).setVisibility(
-                    entry.attendance ? View.VISIBLE : View.GONE);
+            instructor.setVisibility(View.GONE);
+            card.findViewById(R.id.scheduleAttendance).setVisibility(View.GONE);
             cards.addView(card);
+    }
+
+    static final class RemoteClass {
+        final String id;
+        final String subject;
+        final String room;
+        final Set<Integer> days;
+        final int startMinute;
+
+        RemoteClass(String id, String subject, String room, Set<Integer> days, int startMinute) {
+            this.id = id;
+            this.subject = subject;
+            this.room = room;
+            this.days = days;
+            this.startMinute = startMinute;
         }
     }
 

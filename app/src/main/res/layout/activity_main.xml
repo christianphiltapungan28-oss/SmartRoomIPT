@@ -96,7 +96,7 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="8dp"
             android:background="@drawable/bg_input_box">
 
             <EditText
@@ -129,10 +129,22 @@
 
         </FrameLayout>
 
+        <TextView
+            android:id="@+id/signInErrorMessage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:linksClickable="true"
+            android:textColor="@color/home_error"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
         <Button
             android:id="@+id/signInButton"
             android:layout_width="match_parent"
             android:layout_height="56dp"
+            android:layout_marginTop="16dp"
             android:backgroundTint="#3B7CF5"
             android:elevation="0dp"
             android:text="Sign In"

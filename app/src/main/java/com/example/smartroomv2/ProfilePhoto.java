@@ -66,6 +66,10 @@ final class ProfilePhoto {
         }
     }
 
+    static void delete(Context context, String uid) {
+        file(context, uid).delete();
+    }
+
     private static AtomicFile file(Context context, String uid) {
         return new AtomicFile(new File(context.getNoBackupFilesDir(), "profile-" + Uri.encode(uid) + ".png"));
     }

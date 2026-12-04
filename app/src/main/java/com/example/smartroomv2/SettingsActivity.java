@@ -18,6 +18,7 @@ import androidx.core.os.LocaleListCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -28,11 +29,6 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
 public class SettingsActivity extends AppCompatActivity {
-    private static final int[] NIGHT_MODES = {
-        AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
-        AppCompatDelegate.MODE_NIGHT_NO,
-        AppCompatDelegate.MODE_NIGHT_YES
-    };
     private static final Executor PHOTO_WORKER = Executors.newSingleThreadExecutor();
     private final ActivityResultLauncher<String> choosePhoto = registerForActivityResult(
             new ActivityResultContracts.GetContent(), this::savePhoto);
@@ -43,6 +39,7 @@ public class SettingsActivity extends AppCompatActivity {
     private TextView initials;
     private ImageView photo;
     private View photoButton;
+    private Runnable pendingThemeChange;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,8 +66,12 @@ public class SettingsActivity extends AppCompatActivity {
 
         username = findViewById(R.id.settingsUsername);
         username.setText(user.getDisplayName());
+        ((TextView) findViewById(R.id.settingsProfileName)).setText(
+                user.getDisplayName() == null || user.getDisplayName().trim().isEmpty()
+                        ? getString(R.string.settings_profile_name_fallback)
+                        : user.getDisplayName().trim());
         ((TextView) findViewById(R.id.settingsEmail)).setText(
-                getString(R.string.settings_email_format, user.getEmail() == null ? "—" : user.getEmail()));
+                user.getEmail() == null ? "—" : user.getEmail());
         feedback = findViewById(R.id.settingsProfileFeedback);
         initials = findViewById(R.id.settingsInitials);
         photo = findViewById(R.id.settingsPhoto);
@@ -80,24 +81,22 @@ public class SettingsActivity extends AppCompatActivity {
         photoButton.setOnClickListener(view -> choosePhoto.launch("image/*"));
         findViewById(R.id.settingsSaveUsername).setOnClickListener(this::saveUsername);
         findViewById(R.id.settingsPrivacy).setOnClickListener(view ->
-                new MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.settings_privacy)
-                        .setMessage(R.string.settings_privacy_missing)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show());
+                startActivity(new Intent(this, PrivacyPolicyActivity.class)));
 
-        String[] themeOptions = getResources().getStringArray(R.array.settings_theme_options);
-        int choice = selectedTheme();
-        TextView theme = findViewById(R.id.settingsTheme);
-        theme.setText(getString(R.string.settings_theme_format, themeOptions[choice]));
-        theme.setOnClickListener(view -> new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.settings_dark_mode)
-                .setSingleChoiceItems(themeOptions, selectedTheme(), (dialog, index) -> {
-                    dialog.dismiss();
-                    SmartRoomApplication.setNightMode(this, NIGHT_MODES[index]);
-                    theme.setText(getString(R.string.settings_theme_format, themeOptions[index]));
-                })
-                .setNegativeButton(android.R.string.cancel, null).show());
+        MaterialSwitch themeSwitch = findViewById(R.id.settingsTheme);
+        themeSwitch.setChecked(!SmartRoomApplication.isLightTheme(this));
+        themeSwitch.setOnCheckedChangeListener((button, darkModeEnabled) -> {
+            if (pendingThemeChange != null) button.removeCallbacks(pendingThemeChange);
+            int mode = darkModeEnabled
+                    ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
+            pendingThemeChange = () -> {
+                pendingThemeChange = null;
+                if (!isFinishing() && !isDestroyed()) {
+                    SmartRoomApplication.setNightMode(this, mode);
+                }
+            };
+            button.postDelayed(pendingThemeChange, 220);
+        });
         findViewById(R.id.settingsLanguage).setOnClickListener(view ->
                 new MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.settings_language)
@@ -138,14 +137,6 @@ public class SettingsActivity extends AppCompatActivity {
         });
     }
 
-    private int selectedTheme() {
-        int mode = SmartRoomApplication.savedNightMode(this);
-        for (int index = 0; index < NIGHT_MODES.length; index++) {
-            if (NIGHT_MODES[index] == mode) return index;
-        }
-        return 0;
-    }
-
     private void saveUsername(View button) {
         if (!isCurrentUser()) return;
         String name = username.getText().toString().trim();
@@ -159,6 +150,7 @@ public class SettingsActivity extends AppCompatActivity {
                     if (!isCurrentUser()) return;
                     button.setEnabled(true);
                     if (task.isSuccessful()) {
+                        ((TextView) findViewById(R.id.settingsProfileName)).setText(name);
                         refreshPhoto();
                         showFeedback(R.string.settings_username_saved, false);
                     } else {
@@ -211,5 +203,14 @@ public class SettingsActivity extends AppCompatActivity {
         startActivity(new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
         finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (pendingThemeChange != null) {
+            View themeSwitch = findViewById(R.id.settingsTheme);
+            if (themeSwitch != null) themeSwitch.removeCallbacks(pendingThemeChange);
+        }
+        super.onDestroy();
     }
 }
